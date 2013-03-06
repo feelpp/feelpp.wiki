@@ -1,6 +1,6 @@
 Welcome to the Feel++ wiki!
 
- * [Mesocentre @ Strasbourg](MésoCentre@Strasbourg)
+ * [Mesocentre @ Strasbourg](wiki/MésoCentre@Strasbourg)
 
 GitHub issues
 
