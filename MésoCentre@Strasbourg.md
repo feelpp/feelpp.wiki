@@ -9,6 +9,9 @@ Other ressources
 
 ## Environment to use (save it in ~/.bash_profile):
 ```
+# you may have to unset LC_CTYPE otherwise the feel++ application crash (utf8 mess)
+unset LC_CTYPE
+
 module load libs/mkl13
 module load visu/vtk
 export gccVersion=4.7.2 #(4.6.3 also available)
