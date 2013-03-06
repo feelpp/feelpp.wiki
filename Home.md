@@ -1,4 +1,6 @@
-Welcome to the feelpp wiki!
+Welcome to the Feel++ wiki!
+
+ * [Mesocentre @ Strasbourg](MésoCentre@Strasbourg)
 
 GitHub issues
 
