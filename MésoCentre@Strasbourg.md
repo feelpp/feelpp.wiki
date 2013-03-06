@@ -7,6 +7,15 @@ Other ressources
 
 ## New login machine: hpc-login
 
+## OpenMPI
+
+```
+module load  mpi/openmpi-1.6.i13
+module load libs/mkl13
+module load compilers/intel13
+export OMPI_CXX=g++
+```
+
 ## Environment to use (save it in ~/.bash_profile):
 ```
 # you may have to unset LC_CTYPE otherwise the feel++ application crash (utf8 mess)
