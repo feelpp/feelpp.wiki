@@ -41,9 +41,24 @@ export LD_LIBRARY_PATH=$GMSH_DIR/lib:$LD_LIBRARY_PATH
 
 ##  The quick disk is on /workdir (17 To free at this time)
 
-## Two kind of job submission: salloc (interative) & sbatch
+## Job submissions
 
-### Batch example:
+### Interactive
+
+To submit jobs interactively for example on 10 cores, type
+
+```
+salloc -n 10
+```
+
+now you have allocated 10 cores and you are ready to launch interactively with ```mpirun``` 
+
+```
+mpirun --bind-to-core -x LD_LIBRARY_PATH  -x IMPORTANT_VAR /where/is/my/app --option1=arg1 --option2=arg2
+```
+
+### Batch 
+
 Save it in myBatch.slurm
 
 ```
