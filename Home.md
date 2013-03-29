@@ -1,6 +1,7 @@
 Welcome to the Feel++ wiki!
 
  * [Mesocentre @ Strasbourg](wiki/MésoCentre@Strasbourg)
+ * [Git : create a bare repository](wiki/git-:-bare-repository)
 
 GitHub issues
 
