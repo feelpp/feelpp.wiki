@@ -17,7 +17,6 @@ module load emacs/23.4_gcc-4.6.2
 module load cmake/2.8.8_gcc-4.6.2                                                                                                                                                                                      
 module load lapack/3.4.0_gcc-4.6.2
 module load boost/1.48.0_gcc-4.6.2
-module load vtk/5.10.1_gcc-4.6.2
 module load python/2.7.3_gcc-4.6.2
 module load bison/2.6.5_gcc-4.6.2
 module load flex/2.5.35_gcc-4.6.2
@@ -42,6 +41,9 @@ export PATH=$BOOSTROOT/include:$PATH
 
 export LD_LIBRARY_PATH=$GMSH_DIR/lib:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=$BOOSTROOT/lib:$LD_LIBRARY_PATH
+
+export VTK_DIR=$packagesBaseDir/vtk/VTK5.10.1-install-gcc$gccVersion-staticlib/                                  |
+export LD_LIBRARY_PATH=$VTK_DIR/lib/vtk-5.10:$LD_LIBRARY_PATH 
 
 # very important : fix internal compiler error with feel++                                                                                                                                                                         
 ulimit -s unlimited
