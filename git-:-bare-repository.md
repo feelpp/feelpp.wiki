@@ -31,7 +31,7 @@ Puis, on peut finalement récupérer le répertoire git standard avec :
 cd; mkdir github; cd github
 git clone /home/.../github-bare/feelpp/
 ```
-## Faire un pull la machine B
+## Faire un pull sur la machine B
 sur A :
 ```
 git pull
