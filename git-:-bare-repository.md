@@ -1,0 +1,56 @@
+Si un serveur de calcul ne permet pas la récupération d'un répertoire git (avec git clone),
+une solution consiste à créer un répertoire intermédiaire dit bare.
+On appel A le serveur d'accès ou la machine local et B le serveur de calcul.
+
+## Initialisation
+On commence par créer le répertoire bare sur B :
+```
+mkdir github-bare
+git --bare init feelpp
+```
+sur la machine A, on récupère le répertoire git standard et on ajoute le répertoire bare de la machine B comme remote en lui donnant un nom (ex myname) :
+```
+git clone https://github.com/feelpp/feelpp.git
+git remote add <myname> ssh://<login>@<addresseDeB>/home/.../github-bare/feelpp
+```
+Si un port (ex 32023)  est nécessaire pour l'accès à la machine B, on a alors :
+```
+git remote add <myname> ssh://<login>@<addresseDeB>:32023/home/.../github-bare/feelpp
+```
+Toujours sur A, on met à jour le répertoire bare de la machine B (par exemple pour la branche develop) :
+```
+git push <myname> develop
+```
+Ensuite sur B, on met la branche develop comme HEAD :
+```
+cd github-bare/feelpp/
+git symbolic-ref HEAD refs/heads/develop
+```
+Puis, on peut finalement récupérer le répertoire git standard avec :
+```
+cd; mkdir github; cd github
+git clone /home/.../github-bare/feelpp/
+```
+## Faire un pull la machine B
+sur A :
+```
+git pull
+git push <myname> develop
+```
+sur B :
+```
+cd github/feelpp
+git pull
+```
+
+## Faire un push sur la machine B :
+sur B :
+```
+git commit ....
+git push
+```
+sur A :
+```
+git pull <myname> develop
+git push origin develop
+```
