@@ -5,9 +5,9 @@
 Feel++ relies on several tools to build itself:
  * A building tool : [http://www.cmake.org Cmake] to generate makefiles
  * A compiler:
-   * [http://www.gnu.org Gcc] version ># 4.5
-   * [http://clang.llvm.org/ Clang] version ># 3.1
-   * [http://software.intel.com/en-us/articles/intel-composer-xe/Intel C++]  version ># 12.1
+   * [Gcc](http://www.gnu.org)  version > 4.5
+   * [Clang](http://clang.llvm.org/) version > 3.1
+   * [Intel C++](http://software.intel.com/en-us/articles/intel-composer-xe/)  version ># 12.1
  * PETSc for the solvers
  * GMSH for mesh generation and post-processing/visualisation
  * Paraview for post-processing/visualisation
@@ -54,11 +54,11 @@ you may have to consider the following environment variable that will help `cmak
    * *`PETSC_DIR`*: PETSc root directory
    * *`PETSC_ARCH`*: PETSc architecture
  * ANN : Approximate Nearest Neighbor
-   * *`ANN_DIR`*: ANN root directory, $ANN_DIR/include contains the headers, $ANN_DIR/lib contains the library
+   * *`ANN_DIR`*: ANN root directory, `$ANN_DIR/include` contains the headers, $ANN_DIR/lib contains the library
  * GLPK : GNU Linear Programming toolKit
-   * *`GLPK_DIR`*: GLPK root directory, $GLPK_DIR/include contains the headers, $GLPK_DIR/lib contains the library
+   * *`GLPK_DIR`*: GLPK root directory, `$GLPK_DIR/include` contains the headers, $GLPK_DIR/lib contains the library
  * GMSH: mesh generator
-   * *`GMSH_DIR`*:  GMSH root directory, $GMSH_DIR/include/gmsh contains the headers, $GMSH_DIR/lib contains the library
+   * *`GMSH_DIR`*:  GMSH root directory, `$GMSH_DIR/include/gmsh` contains the headers, $GMSH_DIR/lib contains the library
  * BOOST: C++ Boost Libraries
    * *`BOOSTROOT`*: set the Boost root directory such that $BOOSTROOT/include/ contains the headers, $BOOSTROOT/lib contains the library
    * *`BOOST_INCLUDEDIR`*: set the Boost include directory
@@ -118,7 +118,7 @@ For example, if the username is `alfred` and the application is ```feelpp_doc_la
 The root directory, by default ```/tmp```, is controlled by
 ```FEELPP_SCRATCHDIR``` and ```SCRATCHDIR```, the former has precedence over
 the latter. This is useful for supercomputers where we have often
-```SCRATCHDIR``` defined (e.g. on the [http://www-hpc.cea.fr/en/complexe/tgcc.htm](TGCC)) in order to store
+```SCRATCHDIR``` defined (e.g. on the [TGCC](http://www-hpc.cea.fr/en/complexe/tgcc.htm)) in order to store
 temporary files such logfiles.
 
 ## PETSc
