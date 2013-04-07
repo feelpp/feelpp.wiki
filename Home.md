@@ -14,7 +14,11 @@
 
 ### GitHub issues
 
-https://github.com/blog/831-issues-2-0-the-next-generation
+Here is some (strongly) suggested reading regarding GitHub usage. There are many nice features
+in GitHub that facilitates collaborative work. 
+
+[How to submit issues in GitHub](https://github.com/blog/831-issues-2-0-the-next-generation)  
+[Information on GitHub Features](https://github.com/blog/category/ship)  
 
 
 ## Mesocenters and computing infrastructures
