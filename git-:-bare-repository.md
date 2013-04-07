@@ -1,6 +1,6 @@
 Si un serveur de calcul ne permet pas la récupération d'un répertoire git (avec git clone),
 une solution consiste à créer un répertoire intermédiaire dit bare.
-On appel A le serveur d'accès ou la machine local et B le serveur de calcul.
+On appelle A le serveur d'accès ou la machine local et B le serveur de calcul.
 
 ## Initialisation
 On commence par créer le répertoire bare sur B :
