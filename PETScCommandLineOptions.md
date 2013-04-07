@@ -2,7 +2,7 @@
 
 You can provide PETSc options on the command line (e.g. ```feel_doc_laplacian -ksp_type cg```)
 and in a file
- * either as default options in a ```.petscrc`` file in your home directory
+ * either as default options in a ```.petscrc``` file in your home directory
  * in an cfg file, specified to getdp with the --config-file option (e.g. ```feel_doc_laplacian --config-file=opts.cfg``` )
 
 
