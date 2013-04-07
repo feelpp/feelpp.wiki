@@ -1,8 +1,4 @@
 # Feel++ Coding Styles
-#labels Featured,Phase-Implementation
-<wiki:toc max_depth="1" />
-
-# Introduction
 
 This is an overview of the coding conventions we use when writing Feel++ code.
 
