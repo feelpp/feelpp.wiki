@@ -3,7 +3,7 @@
 This pages describe how to use mesh adaptation facilities from Gmsh API
 in Feel++.
 
-# Prerequisites
+## Prerequisites
 
 In order to use Gmsh API in Feel++ Gmsh needs to be properly installed.
 The installation procedure provided by Gmsh should be slightly changed.
