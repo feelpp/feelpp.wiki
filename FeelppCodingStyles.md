@@ -6,17 +6,16 @@
 
 This is an overview of the coding conventions we use when writing Feel++ code.
 
-#### Table of Contents
-
-[Artistic Style](#astyle)
-[Indentation](#indentation)
-[Declaring variables](#declvar)
-[Whitespace](#whitespace)
-[Braces](#braces)
-[Parenthesis](#parens)
-[Switch Statements](#switch)
-[Line Breaks](#breaks)
-[Inheritance and the `virtual` keyword](#inheritance)
+##### Table of Contents
+[Artistic Style](#astyle)  
+[Indentation](#indentation)  
+[Declaring variables](#declvar)  
+[Whitespace](#whitespace)  
+[Braces](#braces)  
+[Parenthesis](#parens)  
+[Switch Statements](#switch)  
+[Line Breaks](#breaks)  
+[Inheritance and the `virtual` keyword](#inheritance)  
 
 
 <a name="astyle"/>
