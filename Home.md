@@ -1,3 +1,6 @@
+# You can now find Feel++ manual [online](feelpp.github.io/feelpp/index.html)
+
+
 # Welcome to the Feel++ wiki!
 
 ## Feel++
