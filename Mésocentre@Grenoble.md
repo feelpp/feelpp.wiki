@@ -109,7 +109,7 @@ cat $OAR_NODE_FILE
 # launch the application
 mpirun -np $nbcores -x LD_LIBRARY_PATH --prefix $openmpi_DIR --machinefile $OAR_NODE_FILE  \
  -mca plm_rsh_agent "oarsh" \
- /path/to/executable --option1=var1 --option2==var2
+ /path/to/executable --option1=var1 --option2=var2
 ```
 
 ## Check status of a "passive" job
