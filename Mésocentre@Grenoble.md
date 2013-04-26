@@ -92,7 +92,6 @@ oarsub -S ./shell_script.sh
 
 source /applis/ciment/v2/env.bash
 module load openmpi/1.4.4_gcc-4.6.2
-echo "env loaded"
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/lib64
 
 cd $OAR_WORKDIR
