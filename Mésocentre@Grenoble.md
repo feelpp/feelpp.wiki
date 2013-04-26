@@ -49,7 +49,7 @@ export LD_LIBRARY_PATH=$VTK_DIR/lib/vtk-5.10:$LD_LIBRARY_PATH
 ulimit -s unlimited
 
 ```
-## Environment to use OpenTurns (save it in ~/.bashrc) :
+## Environment to use OpenTurns (add to ~/.bashrc) :
 ```
 # modules to load
 module load R/3.0.0_gcc-4.6.2
