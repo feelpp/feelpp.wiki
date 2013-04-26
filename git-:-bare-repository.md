@@ -54,3 +54,19 @@ sur A :
 git pull <myname> develop
 git push origin develop
 ```
+
+## Récupérer une autre branche que develop sur la machine B :
+Mettons que l'on souhaite récupérer la branche MaBranche. Il faut toujours commencer par récupérer la branche develop. Attention il faut bien avoir fait sur la machine B :
+```
+git symbolic-ref HEAD refs/heads/develop
+```
+Une fois qu'on a récupéré la branche develop alors sur la machine A on envoie la branche MaBranche via
+```
+git push <myname> MaBranche
+```
+Puis on la récupère sur B :
+```
+cd github/feelpp
+git pull
+git checkout MaBranche
+```
