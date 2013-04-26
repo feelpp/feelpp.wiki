@@ -49,7 +49,28 @@ export LD_LIBRARY_PATH=$VTK_DIR/lib/vtk-5.10:$LD_LIBRARY_PATH
 ulimit -s unlimited
 
 ```
+## Environment to use OpenTurns (save it in ~/.bashrc) :
+```
+# modules to load
+module load R/3.0.0_gcc-4.6.2
+module load swig/2.0.9_gcc-4.6.2
+module load libxml2/2.9.0_gcc-4.6.2
+module load python/2.7.3_gcc-4.6.2
 
+# unload bison 2.6.5 : opentunrs does not build with this version
+module unload bison/2.6.5_gcc-4.6.2 
+
+# to get matplotlib (optionnal for OpenTurns but required for sensitivity analysis)
+module load libpng/1.5.9_gcc-4.6.2
+module load freetype/2.4.9_gcc-4.6.2
+module load gtk+/2.24.10_gcc-4.6.2
+
+export R_LIBS_USER=/home/trophime/packages/R/lib
+export PYTHONPATH=home/trophime/packages/lib/python2.7/site-packages/:/home/trophime/packages/openturns/lib64/python2.7/site-packages
+
+export LD_LIBRARY_PATH=/home/trophime/packages/openturns/lib:$LD_LIBRARY_PATH
+export PATH=/home/trophime/packages/openturns/bin:$HOME/packages/bison/bin:$PATH
+```
 
 ## Run cmake with Feel++
 ```
