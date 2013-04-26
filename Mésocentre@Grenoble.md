@@ -76,3 +76,54 @@ export PATH=/home/trophime/packages/openturns/bin:$HOME/packages/bison/bin:$PATH
 ```
 cmake -DCMAKE_BUILD_TYPE=Release -DFEELPP_RESET_ENV_LIBRARY_PATH=OFF /home/.../feelpp
 ```
+
+## Submit a "passive" job to OAR
+```
+oarsub -S ./shell_script.sh
+```
+## Example of a shell_script.sh
+```
+#!/bin/bash
+#OAR -n jobname
+#OAR -l /nodes=1,walltime=0:15:00
+#OAR --project feelpp-freeride
+#OAR --stdout feelpp-freeride.out
+#OAR --stderr feelpp-freeride.err
+
+source /applis/ciment/v2/env.bash
+module load openmpi/1.4.4_gcc-4.6.2
+echo "env loaded"
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/lib64
+
+cd $OAR_WORKDIR
+# Number of cores
+nbcores=`cat $OAR_NODE_FILE|wc -l`
+# Number of nodes
+nbnodes=`cat $OAR_NODE_FILE|sort|uniq|wc -l`
+#Name of the first node
+firstnode=`head -1 $OAR_NODE_FILE`
+#Number of cores allocated on the first node (it is the same on all the nodes)
+pernode=`grep "$firstnode\$" $OAR_NODE_FILE|wc -l`
+
+cat $OAR_NODE_FILE
+
+# launch the application
+mpirun -np $nbcores -x LD_LIBRARY_PATH --prefix $openmpi_DIR --machinefile $OAR_NODE_FILE  \
+ -mca plm_rsh_agent "oarsh" \
+ /path/to/executable --option1=var1 --option2==var2
+```
+
+## Check status of a "passive" job
+```
+oarstat [-fj] [JOBID]
+```
+
+## Delete a job
+```
+oardel JOBID
+```
+
+For more details, see 
+* CIMENT docs on [OAR](https://ciment.ujf-grenoble.fr/wiki/index.php/OAR_tutorial) 
+* [FROGGY docs](https://ciment.ujf-grenoble.fr/wiki/index.php/Froggy) for more details
+Note that you need on account on CIMENT to get access these pages
