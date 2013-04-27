@@ -36,47 +36,37 @@ export LD_LIBRARY_PATH=$packagesBaseDir/blas/BLAS-gcc$gccVersion:$LD_LIBRARY_PAT
 export LD_LIBRARY_PATH=$packagesBaseDir/cblas/CBLAS-gcc$gccVersion/lib:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=$packagesBaseDir/lapack/lapack-3.4.2.install-gcc$gccVersion/lib:$LD_LIBRARY_PATH
 
-#export LD_LIBRARY_PATH=/lrz/sys/intel/mkl110u1/lib/em64t:$LD_LIBRARY_PATH                                                                                                                                                         
+#export LD_LIBRARY_PATH=/lrz/sys/intel/mkl110u1/lib/em64t:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=$BOOSTROOT/lib:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=$GMSH_DIR/lib:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=$VTK_DIR/lib/vtk-5.10:$LD_LIBRARY_PATH
 ```
 
 ## Run cmake with Feel++
+
+Feel++/CMake detects automatically LRZ/Supermuc configuration and sets the proper CMake variables.
+You can still tune cmake by hand of course.
+
 ```
-cmake -DCMAKE_BUILD_TYPE=Release \
-    -DFEELPP_ENABLE_MANUAL=OFF \
-    -DFEELPP_ENABLE_BENCHMARKS=ON \
-    -DFEELPP_ENABLE_OPENGL=OFF \
-    -DBLAS_blas_LIBRARY=$packagesBaseDir/blas/BLAS-gcc$gccVersion/blas_LINUX.a \
-    -DGFORTRAN_LIBRARY=/lrz/sys/compilers/gcc/$gccVersion/lib64/libgfortran.so \
-    /home/..../github/feelpp/
+cmake -DCMAKE_BUILD_TYPE=Release <path-to-feel++-to-toplevel-cmakelist>
 ```
 
 ## Example of Loadleveler script
+
+Feel++/CMake scripts generates automatically LoadLeveler script for each Feel++ application defined using `feelpp_add_application`
+the LoadLeveler script have as prefix the application name and as suffix `.ll`.
+For example in `quickstart` directory, you will find on SuperMuc `feelpp_qs_laplacian.ll` which will allow you to submit
+by default `feelpp_qs_laplacian` on 64 processors.
+
 ```
-#@ shell = /usr/bin/ksh
-#@ job_type = MPICH
-#@ environment = COPY_ALL
-#@ island_count=1
-#@ job_name = brainbloodflow
-#@ class = test
-#@ node_usage = not_shared
-#@ wall_clock_limit = 00:40:00
-#@ network.mpi = sn_all,,us,,
-#@ notification = never
-#@ initialdir = $(home)/mydir
-#@ output = brainbloodflow.$(jobid).out
-#@ error =  brainbloodflow.$(jobid).err
-#@ node = 32
-#@ total_tasks = 512
-#@ queue
-mpirun --bind-to-core /home/hpc/pr89me/pr3da299/myworkdir/feelpp.build-release-gcc46/research/fsi/applications/fluid/brainbloodflow/brainbloodflow_P2P1Geo1 \
-       --config-file=/home/hpc/pr89me/pr3da299/github/feelpp/research/fsi/applications/fluid/brainbloodflow/brainbloodflow.cfg --fluid.verbose=true -mat_mumps_icntl_24 1
+llsubmit feelpp_qs_laplacian.ll
 ```
+
+The standard output and error files have prefix the name of the application, then the jobib then `out` and `err` respectively.
+
 more details : http://www.lrz.de/services/compute/supermuc/loadleveler/
 
-## CPU time budget and file system quotas 
+## CPU time budget and file system quotas
 ```
-budget_and_quota 
+budget_and_quota
 ```

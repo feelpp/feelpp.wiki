@@ -1,8 +1,13 @@
+# Git
+
+## Git on PRACE SuperComputer
+
 Si un serveur de calcul ne permet pas la récupération d'un répertoire git (avec git clone),
 une solution consiste à créer un répertoire intermédiaire dit bare.
 On appelle A le serveur d'accès ou la machine local et B le serveur de calcul.
 
-## Initialisation
+### Initialisation
+
 On commence par créer le répertoire bare sur B :
 ```
 mkdir github-bare
@@ -31,7 +36,7 @@ Puis, on peut finalement récupérer le répertoire git standard avec :
 cd; mkdir github; cd github
 git clone /home/.../github-bare/feelpp/
 ```
-## Faire un pull sur la machine B
+### Faire un pull sur la machine B
 sur A :
 ```
 git pull
@@ -43,7 +48,7 @@ cd github/feelpp
 git pull
 ```
 
-## Faire un push sur la machine B :
+### Faire un push sur la machine B :
 sur B :
 ```
 git commit ....
@@ -55,7 +60,7 @@ git pull <myname> develop
 git push origin develop
 ```
 
-## Récupérer une autre branche que develop sur la machine B :
+### Récupérer une autre branche que develop sur la machine B :
 Mettons que l'on souhaite récupérer la branche MaBranche. Il faut toujours commencer par récupérer la branche develop. Attention il faut bien avoir fait sur la machine B :
 ```
 git symbolic-ref HEAD refs/heads/develop
