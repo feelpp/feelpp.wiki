@@ -32,7 +32,7 @@ To mark a comment block as a detailed description you can use the JavaDoc style,
      * ... text ...
      */
 ```
-*'s are optional, so
+the intermediate *'s are optional, so
 ```
     /**
      ... text ...
