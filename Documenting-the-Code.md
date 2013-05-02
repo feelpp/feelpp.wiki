@@ -60,7 +60,138 @@ For more commands, see [Doxygen Commands](http://www.stack.nl/~dimitri/doxygen/m
 
 <a name"example"/>
 # Layout Example
+```
+namespace Feel
+{
 
+/**
+ * \brief Brief description of the class Example
+ *
+ * there is the detailed description
+ * which can be written on several lines
+ * you can also include math formulas
+ * using latex syntax with the special command '\f$'
+ * example \f$ |\Omega |=\int_\Omega 1 \f$
+ * The detailed description ends there.
+ * 
+ * \author Feel++ Consortium
+ * \see http://www/feelpp.org
+ * \date 2013-05-02
+ */
+class Example
+{
+public:
+
+    /** \name Constructors, destructor
+     */
+    //@{
+
+    Example( type1 param1, type2 param2=value2 );
+    Example();
+    virtual ~Example();
+
+    //@}
+
+
+    /** \name Operator overloads
+     */
+    //@{
+
+    /**
+     * \brief assignment operator
+     */
+    Example& operator=( Example const& __g );
+
+    //@}
+
+
+    /** \name Accessors
+     */
+    //@{
+
+    /**
+     * \return data1 value
+     */
+    type1 accessor1() const
+        {
+            return M_data1;
+        }
+
+    /**
+     * \brief get the value of the second data
+     * \return the data2 value
+     */
+    type2 acessor2() const
+        {
+            return M_data2;
+        }
+
+    //@}
+
+    /** \name  Mutators
+     */
+    //@{
+
+    /**
+     * \brief set the data1
+     */
+    type1 setData1( int dim )
+        {
+            M_data1 = dim;
+        }
+
+    //@}
+
+
+    /** \name  Methods
+     */
+    //@{
+
+    /**
+     * \brief a brief description of methode1
+     * 
+     * there is a detailed description of
+     * the methode1
+     * \param parameter1 this a description of the first parameter
+     * \param parameter2 this a description of the second paramter
+     * \return this is a description of the output
+     */
+     type1 methode1( ptype1 parameter1, ptype2 parameter2);
+
+    //@}
+
+private:
+
+   // All private data wont be documented
+
+protected:
+    /// this is a short description of the following object
+    object1;
+
+};
+
+
+/// \cond DETAIL
+All the code between '\cond DETAIL' and '\endcond' wont be documented.
+Use this command to hide obsolete or useless parts.
+/// \endcond
+
+// The following boost function wont be documented
+BOOST_PARAMETER_FUNCTION(
+    ( typename exampletype ), // return type
+    examplefun,    // 2. function name
+
+    tag,           // 3. namespace of tag types
+
+    ( required
+      ( param, * )
+        )
+    ( optional
+         )
+{ }
+
+}
+```
 
 
 
