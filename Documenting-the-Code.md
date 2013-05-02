@@ -4,7 +4,9 @@ In order to keep it clear there are some rules to know before you put comments i
 
 ##### Table of Contents
 [Extraction Rules](#rules)  
-[Special Command Blocks](#blocks)
+[Special Command Blocks](#blocks)  
+[Usual Commands](#commands)
+[Layout Example](#example)
 
 <a name="rules"/>
 # Extraction Rules
@@ -39,5 +41,34 @@ the intermediate *'s are optional, so
     */
 ```
 is also valid.
+
+
+<a name="commands"/>
+# Usual Commands
+There are the commands to know and to use.  
+For some examples see [Layout Example](#example)
+* \brief : to start the brief description. This commands ends with an empty line and then detailed description follows.
+* \name [(header)] : turns a comment block into a header definition of a member group.
+* \param : to describe parameters
+* \retrun : to describe output
+
+You can also use 
+* \author
+* \see
+
+For more commands, see [Doxygen Commands](http://www.stack.nl/~dimitri/doxygen/manual/commands.html)
+
+<a name"example"/>
+# Layout Example
+
+
+
+
+
+
+
+
+
+
 
 
