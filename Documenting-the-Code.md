@@ -5,7 +5,7 @@ In order to keep it clear there are some rules to know before you put comments i
 ##### Table of Contents
 [Extraction Rules](#rules)  
 [Special Command Blocks](#blocks)  
-[Usual Commands](#commands)
+[Usual Commands](#commands)  
 [Layout Example](#example)
 
 <a name="rules"/>
