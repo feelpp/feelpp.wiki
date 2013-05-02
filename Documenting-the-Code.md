@@ -71,7 +71,7 @@ namespace Feel
  * which can be written on several lines
  * you can also include math formulas
  * using latex syntax with the special command '\f$'
- * example \f$ |\Omega |=\int_\Omega 1 \f$
+ * example : \f$ |\Omega |=\int_\Omega 1 \f$
  * The detailed description ends there.
  * 
  * \author Feel++ Consortium
