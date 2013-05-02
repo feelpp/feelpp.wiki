@@ -48,12 +48,14 @@ is also valid.
 There are the commands to know and to use.  
 For some examples see [Layout Example](#example)
 * \brief : to start the brief description. This commands ends with an empty line and then detailed description follows.
-* \name [(header)] : turns a comment block into a header definition of a member group.
+* \name [(header)] : turns a comment block into a header definition of a member group. The comment block should be followed by a '//@{ ... //@}' block containing the members of the group.
 * \param : to describe parameters
-* \retrun : to describe output
+* \return : to describe output
+* \cond [(MACRO)] ... \endcond : to exclude a part of code. [(MACRO)] is an optional flag. 
 
 You can also use 
 * \author
+* \date
 * \see
 
 For more commands, see [Doxygen Commands](http://www.stack.nl/~dimitri/doxygen/manual/commands.html)
