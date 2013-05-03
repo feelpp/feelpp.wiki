@@ -53,7 +53,7 @@ For some examples see [Layout Example](#example)
 * \return : to describe output
 * \cond MACRO ... \endcond : to exclude a part of code. MACRO is an optional flag. 
 * \page name : declare the current block as a new page
-* \snippet filename marker : include the fragment of a source file.
+* \snippet filename marker : quote fragment of a source file.
 
 You can also use 
 * \author
