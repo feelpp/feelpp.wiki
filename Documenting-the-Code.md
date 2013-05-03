@@ -52,6 +52,8 @@ For some examples see [Layout Example](#example)
 * \param : to describe parameters
 * \return : to describe output
 * \cond [(MACRO)] ... \endcond : to exclude a part of code. [(MACRO)] is an optional flag. 
+* \page <name> : declare the current block as a new page
+* \snippet <filename> <marker> : include the fragment of a source file.
 
 You can also use 
 * \author
