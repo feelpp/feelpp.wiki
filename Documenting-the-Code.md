@@ -51,9 +51,9 @@ For some examples see [Layout Example](#example)
 * \name [(header)] : turns a comment block into a header definition of a member group. The comment block should be followed by a '//@{ ... //@}' block containing the members of the group.
 * \param : to describe parameters
 * \return : to describe output
-* \cond [(MACRO)] ... \endcond : to exclude a part of code. [(MACRO)] is an optional flag. 
-* \page <name> : declare the current block as a new page
-* \snippet <filename> <marker> : include the fragment of a source file.
+* \cond MACRO ... \endcond : to exclude a part of code. MACRO is an optional flag. 
+* \page name : declare the current block as a new page
+* \snippet filename marker : include the fragment of a source file.
 
 You can also use 
 * \author
