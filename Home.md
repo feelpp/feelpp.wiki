@@ -5,6 +5,7 @@
 
  * [Feel++ Online Documentation](http://feelpp.github.io/feelpp/index.html)
  * [Coding Style](wiki/FeelppCodingStyles)
+ * [Documenting the Code](wiki/Documenting-the-Code)  
  * [Mesh adaptation](wiki/FeelppMeshAdaptation)
 
 ### PETSc
