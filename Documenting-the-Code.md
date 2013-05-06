@@ -1,3 +1,4 @@
+<a name="documenting">
 # Documenting the Code
 Feel++ uses Doxygen to generate online documentation. 
 In order to keep it clear there are some rules to know before you put comments in the code.
