@@ -9,7 +9,8 @@ In order to keep it clear there are some rules to know before you put comments i
 [Usual Commands](#commands)  
 [Including Formulas](#formulas)  
 [Template : Documenting a Class](#classTemplate)  
-[Template : Create a new Page](#pageTemplate)
+[Template : Create a new Page](#pageTemplate)  
+[Nightly executed code to generate the doc](#pageGenereDoc)
 
 <a name="rules"/>
 # Extraction Rules
@@ -350,15 +351,25 @@ Note that image files have to be in one of the following directory :
 */
 ```
 
+<a name="pageGenereDoc"/>
+# Nightly executed code to generate the doc
+The following part of code is executed nightly on the virtual host cp-debian (see V. Huber for modifications).
+Its purpose is to generate the documentation associated to the develop branch.
 
+```
+#!/bin/bash
 
-
-
-
-
-
-
-
-
-
+cd $HOME
+cd feelpp
+git pull
+cd ../buildDoc
+cmake ../feelpp
+make doxygen
+rm -rf ~/cloneGhPages/feelpp/develop/*
+cp -rf doc/api/html/* ~/cloneGhPages/feelpp/develop
+cd ~/cloneGhPages/feelpp
+git add *
+git commit -a -m "Night update"
+git push
+```
 
