@@ -31,4 +31,4 @@ in GitHub that facilitates collaborative work.
 
 ### Miscellaneous
  * [Install gmsh from source](wiki/gmsh)
- * [Handle multiple Feel++ installation](wiki/gmsh)
+ * [Handle multiple Feel++ installation](wiki/Multiple-Install)
