@@ -12,4 +12,8 @@ make -j2 install
 And set your GMSH_DIR to you install location.
 
 Tricks:
-you may want to use different versions of gmsh. Instead of modifying your GMSH_DIR (and regenerate your cmake files for Feel++), you should create a simlink (e.g: ~/gmsh -> gmsh-2.8.2) and define your GMSH_DIR as ~/gmsh . If you want to use another version of gmsh, just modify your simlink.
+
+you may want to use different versions of gmsh. Instead of modifying your GMSH_DIR, you should create a simlink (e.g: ~/gmsh -> gmsh-2.8.2) and define your GMSH_DIR as ~/gmsh.
+If you want to use another version of gmsh, just modify your simlink.
+
+You will have to regenerate the Feel++ library after that.
