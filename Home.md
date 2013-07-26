@@ -28,3 +28,7 @@ in GitHub that facilitates collaborative work.
  * [Mesocentre @ Strasbourg](wiki/MésoCentre@Strasbourg)
  * [Mesocentre @ Grenoble](wiki/Mésocentre@Grenoble)
  * [TIER-0 @ Supermuc](wiki/Tier-0@Supermuc)
+
+### Miscellaneous
+ * [Install gmsh from source](wiki/gmsh)
+ * [Handle multiple Feel++ installation](wiki/gmsh)
