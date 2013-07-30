@@ -3,6 +3,7 @@
 This is an overview of the coding conventions we use when writing Feel++ code.
 
 ##### Table of Contents
+[Naming Conventions](#naming)  
 [Artistic Style](#astyle)  
 [Indentation](#indentation)  
 [Declaring variables](#declvar)  
@@ -13,7 +14,29 @@ This is an overview of the coding conventions we use when writing Feel++ code.
 [Line Breaks](#breaks)  
 [Inheritance and the `virtual` keyword](#inheritance)  
 
+<a name="naming">
+# Naming Convention
 
+In Feel++, we basically follow the same naming conventions as in Qt and KDE.
+
+Class names starts with a capital. The rest is in camel case. Function names starts with a lower case, but the first letter of each successive word is capitalized.
+
+Functions and classes should be in the `Feel` namespace. 
+
+The prefix 'set' is used for setters, but the prefix 'get' is not used for accessors. Accessors are simply named with the name of the property they access. The exception is for accessors of a boolean which may start with the prefix 'is'.
+
+Acronyms are lowercased too. Example: Url instead of URL and isFemEnabled() instead of isFEMEnabled()
+
+Accessors should usually be const.
+
+This example shows some possible functions names
+```
+public:
+    void setMatrix(const Matrix& c);
+    Matrix matrix() const;
+    void setDiagonal(bool b);
+    bool isDiagonal() const;
+```
 <a name="astyle"/>
 # Artistic Style
 
