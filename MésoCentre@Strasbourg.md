@@ -17,6 +17,12 @@ export OMPI_CXX=g++
 ```
 
 ## Environment to use (save it in ~/.bash_profile):
+
+Be carefull, I've made some modifications - paths could have changed. Do not hesitate to check in 
+```
+/usr/local/feelpp
+```
+
 ```
 # you may have to unset LC_CTYPE otherwise the feel++ application crash (utf8 mess)
 unset LC_CTYPE
