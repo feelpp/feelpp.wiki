@@ -32,3 +32,4 @@ in GitHub that facilitates collaborative work.
 ### Miscellaneous
  * [Install gmsh from source](wiki/gmsh)
  * [Handle multiple Feel++ installation](wiki/Multiple-Install)
+ * [Installing clang 3.3 from scratch](wiki/Installing-clang-3.3-from-scratch)
