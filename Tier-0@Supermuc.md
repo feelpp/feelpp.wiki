@@ -79,6 +79,16 @@ The standard output and error files have prefix the name of the application, the
 more details : http://www.lrz.de/services/compute/supermuc/loadleveler/
 
 <a name="budget"/>
+
+## $HOME and $WORK directories
+
+You have to be carefull with the directory you are in when running the code, and particularly
+in which directory are the results files stored.
+Especially, $HOME and $WORK don't use the same filesystem. 
+$HOME uses a NFS filesystem, which is very low and not adapted to manipulate a large number of files in a parallel context. $WORK uses a GPFS filesystem which is much more efficient.
+
+We would advise you to check that the results file (and all the files needed at run time) are stored into $WORK directory, instead of $HOME (even this should be done automatically, during the loading of Feel++ environment).
+
 ## CPU time budget and file system quotas
 ```
 budget_and_quota
