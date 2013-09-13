@@ -38,6 +38,11 @@ public:
     void setDiagonal(bool b);
     bool isDiagonal() const;
 ```
+
+## Reserved identifiers
+
+ - Do not use underscores to start identifiers, see [StackOverFlow comments here](http://stackoverflow.com/questions/228783/what-are-the-rules-about-using-an-underscore-in-a-c-identifier/228794#228797) for the reasons
+
 <a name="astyle"/>
 # Artistic Style
 
