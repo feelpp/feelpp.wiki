@@ -343,7 +343,7 @@ if (longExpression +
 <a name="headers"/>
 # Header files and double inclusion
 
-To avoid double include, wrap every header files using the following technique
+To avoid double inclusion, wrap every header files using the following technique
 ````
 // say we have myheader.hpp
 #if !defined(FEELPP_MYHEADER_HPP)
