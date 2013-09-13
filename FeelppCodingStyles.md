@@ -13,6 +13,7 @@ This is an overview of the coding conventions we use when writing Feel++ code.
 [Switch Statements](#switch)  
 [Line Breaks](#breaks)  
 [Inheritance and the `virtual` keyword](#inheritance)  
+[Header files](@#headers)
 
 <a name="naming">
 # Naming Convention
@@ -338,3 +339,18 @@ if (longExpression +
 # Inheritance and the `virtual` keyword
 
  * When reimplementing a virtual method, do not put the `virtual` keyword in the header file.
+
+<a name="headers"/>
+# Header files and double inclusion
+
+To avoid double include, wrap every header files using the following technique
+````
+// say we have myheader.hpp
+#if !defined(FEELPP_MYHEADER_HPP)
+#define FEELPP_MYHEADER_HPP 1
+
+ // your header here...
+
+#endif // FEELPP_MYHEADER_HPP
+````
+more details [here](http://en.wikipedia.org/wiki/Include_guard#Double_inclusion)
