@@ -13,7 +13,7 @@ This is an overview of the coding conventions we use when writing Feel++ code.
 [Switch Statements](#switch)  
 [Line Breaks](#breaks)  
 [Inheritance and the `virtual` keyword](#inheritance)  
-[Header files](@#headers)
+[Header files](#headers)
 
 <a name="naming">
 # Naming Convention
