@@ -50,6 +50,9 @@ export LD_LIBRARY_PATH=$packagesBaseDir/lapack/lapack-3.4.2.install-gcc$gccVersi
 export LD_LIBRARY_PATH=$BOOSTROOT/lib:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=$GMSH_DIR/lib:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=$VTK_DIR/lib/vtk-5.10:$LD_LIBRARY_PATH
+
+#  this tells google-glog and feel++ to store the logfile in $WORK/feelpp.logs
+export FEELPP_SCRATCHDIR=$WORK/feelpp.logs
 ```
 
 <a name="cmake"/>
