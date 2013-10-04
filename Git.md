@@ -14,12 +14,12 @@ mkdir github-bare
 git --bare init feelpp
 ```
 sur la machine A, on récupère le répertoire git standard et on ajoute le répertoire bare de la machine B comme remote en lui donnant un nom (ex myname) :
-```
+```html
 git clone https://github.com/feelpp/feelpp.git
 git remote add <myname> ssh://<login>@<addresseDeB>/home/.../github-bare/feelpp
 ```
 Si un port (ex 32023)  est nécessaire pour l'accès à la machine B, on a alors :
-```
+```html
 git remote add <myname> ssh://<login>@<addresseDeB>:32023/home/.../github-bare/feelpp
 ```
 Toujours sur A, on met à jour le répertoire bare de la machine B (par exemple pour la branche develop) :
