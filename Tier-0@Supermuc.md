@@ -6,9 +6,84 @@
 [Job Submission](#ll)  
 [Budget and Quota](#budget)  
 
+## Environment to use with gcc47 (save it in ~/.bashrc) :
+```
+. /etc/profile
+. /etc/profile.d/modules.sh
+module load prace
+module unload fortran/intel/13.1
+module unload ccomp/intel/13.1
+module unload poe/1.3
+module unload mpi.ibm/1.3
+module unload mkl/11.0
+module unload netcdf/4.2
+module unload scalapack/mkl
+
+module load gcc/4.7
+module load mkl/11.1_gcc
+module load git
+
+# mpi variants : [-mpi.ibm.1.3_gcc,-mpi.intel.4.1_gcc,-mpi.ompi.1.6_gcc, -ompiRebuild]
+export mpiBuildType=-ompiRebuild
+
+if [ $mpiBuildType == -mpi.ibm.1.3_gcc ]
+then
+    echo "load mpi.ibm.1.3_gcc"
+    module load poe/1.3
+    module load mpi.ibm/1.3_gcc
+elif [ $mpiBuildType == -mpi.intel.4.1_gcc ]
+then
+    echo "load mpi.intel/4.1_gcc"
+    module load mpi.intel/4.1_gcc
+elif [ $mpiBuildType == -mpi.ompi.1.6_gcc ]
+then
+    echo "load mpi.ompi/1.6/gcc"
+    module load mpi.ompi/1.6/gcc
+elif [ $mpiBuildType == -ompiRebuild ]
+then
+    echo "load ompiRebuild"
+fi
+
+export packagesBaseDir=/gpfs/work/pr89me/pr3da299/build.packages/
+export gccVersion=4.7.2
+export gccDir=/lrz/sys/compilers/gcc/$gccVersion/
+
+export CC=$gccDir/bin/gcc
+export CXX=$gccDir/bin/g++
+export FC=$gccDir/bin/gfortran
+export F90=$gccDir/bin/gfortran
+
+export PATH=$packagesBaseDir/cmake/cmake-2.8.10.2-install/bin:$PATH
+export LD_LIBRARY_PATH=$packagesBaseDir/blas/BLAS-gcc$gccVersion:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=$packagesBaseDir/cblas/CBLAS-gcc$gccVersion/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=$packagesBaseDir/lapack/lapack-3.4.2.install-gcc$gccVersion/lib:$LD_LIBRARY_PATH
+
+export BOOSTROOT=$packagesBaseDir/boost/boost_1_54_0-install-gcc$gccVersion$mpiBuildType
+export VTK_DIR=$packagesBaseDir/vtk/VTK5.10.1-install-gcc$gccVersion$mpiBuildType-staticlib
+export GMSH_DIR=$packagesBaseDir/gmsh/gmsh-2.8.2.install-gcc$gccVersion$mpiBuildType
+export PETSC_DIR=$packagesBaseDir/petsc/petsc-3.4.2-install-gcc$gccVersion$mpiBuildType-mkl-parmetis
+export SLEPC_DIR=$packagesBaseDir/slepc/slepc-3.4.1-install-gcc$gccVersion$mpiBuildType
+
+export PATH=$GMSH_DIR/bin:$PATH
+
+if [ $mpiBuildType == -ompiRebuild ]
+then
+    export openmpiDir=$packagesBaseDir/openmpi/openmpi-1.6.3-install-gcc-$gccVersion/
+    export PATH=$openmpiDir/bin:$PATH
+    export LD_LIBRARY_PATH=$openmpiDir/lib:$LD_LIBRARY_PATH
+fi
+
+export LD_LIBRARY_PATH=$BOOSTROOT/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=$GMSH_DIR/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=$VTK_DIR/lib/vtk-5.10:$LD_LIBRARY_PATH
+
+#  this tells google-glog and feel++ to store the logfile in $WORK/feelpp.logs
+export FEELPP_SCRATCHDIR=$WORK/feelpp.logs
+```
+
 
 <a name="shell"/>
-## Environment to use (save it in ~/.bashrc) :
+## Environment to use with gcc46 (save it in ~/.bashrc) :
 ```
 module load prace
 module unload fortran/intel/12.1
