@@ -16,7 +16,7 @@ module load compilers/intel13
 export OMPI_CXX=g++
 ```
 
-## Environment to use (save it in ~/.bash_profile) [[DEPRECATED)]]:
+## Environment to use (save it in ~/.bash_profile) [[DEPRECATED]]:
 
 Be carefull, I've made some modifications - paths could have changed. Do not hesitate to check in 
 ```
