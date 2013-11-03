@@ -7,6 +7,7 @@
  * [Coding Style](wiki/FeelppCodingStyles)
  * [Documenting the Code](wiki/Documenting-the-Code)  
  * [Mesh adaptation](wiki/FeelppMeshAdaptation)
+ * [Feel++ on Homebrew](wiki/Homebrew)
 
 ### PETSc
 
