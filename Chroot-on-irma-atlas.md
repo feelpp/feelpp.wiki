@@ -46,6 +46,36 @@ That is we have mounted some directories inside the chroot: it could be very con
 
 For the moment, you have three different chroot: debian stable(_amd64)/testing(_amd64)/unstable(_amd64).
 
+# Directories
+
+If you are registered as a NIS user, you have access to your $HOME as on irma-hpc2 (for example) on 
+```
+/home/u*/`whoami`
+```
+If you are registered as a local user, you're home directory is local and in that directory:
+```
+/home/atlas_home/`whoami`
+```
+The filesystem is the following:
+```
+
+rootfs                             129G   13G  110G  11% /
+udev                                10M     0   10M   0% /dev
+tmpfs                               51G  732K   51G   1% /run
+/dev/mapper/irma--atlas-root       129G   13G  110G  11% /
+tmpfs                              5,0M     0  5,0M   0% /run/lock
+tmpfs                              101G   72K  101G   1% /run/shm
+/dev/sda1                          228M   20M  197M  10% /boot
+/dev/mapper/irma--atlas--ssd-ssd   2,2T   19G  2,1T   1% /ssd
+/dev/mapper/irma--data-data         55T   14G   52T   1% /data
+xxx.xxx.xxx.xxx:/home/u1               2,0T  997G  917G  53% /home/u1
+xxx.xxx.xxx.xxx:/home/u2              1008G  409G  549G  43% /home/u2
+xxx.xxx.xxx.xxx:/home/u3              1008G  352G  606G  37% /home/u3
+```
+It is recommended to use /ssd to compile and run and /data to store your informations.
+Be careful, /data is not backuped!
+It has a raid filesystem.
+
 # I want X11
 
 ## First option
