@@ -9,3 +9,14 @@ brew install open-mpi --c++11
 brew install boost --without-python --without-single --without-static --with-mpi --c++11
 brew tap feelpp/science && brew install ann && brew install gmsh && brew install petsc && brew install hdf5
 ```
+
+Before installing boost, you have to link open-mpi via the command brew link open-mpi.
+If you have permission error message, for example like :
+```
+Error: Could not symlink file: /usr/../Repository/file.h
+/usr/../Repository is not writable. You should change its permissions.
+```
+Then write 
+```
+sudo chown -R $(whoami) /usr/../Repository
+```
