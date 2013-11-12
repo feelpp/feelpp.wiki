@@ -10,6 +10,14 @@ brew install boost --without-python --without-single --without-static --with-mpi
 brew tap feelpp/science && brew install ann && brew install gmsh && brew install petsc && brew install hdf5
 ```
 
+or much simpler
+```
+# install homebrew tools
+ruby -e "$(curl -fsSL https://raw.github.com/feelpp/homebrew/go)"
+# install feel++ and associated dependencies (gmsh, petsc, open-mpi, boost, ...)
+brew tap feelpp/science && brew install feelpp
+```
+
 Before installing boost, you have to link open-mpi via the command brew link open-mpi.
 If you have permission error message, for example like :
 ```
