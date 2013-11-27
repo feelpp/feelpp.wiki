@@ -129,6 +129,26 @@ export LD_LIBRARY_PATH=$VTK_DIR/lib/vtk-5.10:$LD_LIBRARY_PATH
 #  this tells google-glog and feel++ to store the logfile in $WORK/feelpp.logs
 export FEELPP_SCRATCHDIR=$WORK/feelpp.logs
 ```
+### Using clang 3.3
+
+If you ever wish to compile Feel++ with clang you could simply add the following lines to your  ~/.bashrc.
+Note that you also have access to lldb the clang debugger.
+
+```
+if [ -z $CLANG_DIR ] ; then
+   export CLANG_DIR=/gpfs/work/pr89me/pr3de299/build.packages/clang
+   export clangVersion=3.3
+   
+   if [ ! -d $CLANG_DIR/clang-$clangVersion ]; then
+      echo $CLANG_DIR/clang-$clangVersion "do not exist"
+      echo "Please check"
+      exit 1
+   fi
+   
+   export LD_LIBRARY_PATH=$CLANG_DIR/clang-$clangVersion/lib:$LD_LIBRARY_PATH
+   export PATH=$CLANG_DIR/clang-$clangVersion/bin:$PATH
+fi
+```
 
 <a name="cmake"/>
 ## Run cmake with Feel++
