@@ -1,5 +1,12 @@
 ## Feel++ on IRMA Atlas
 
+### connect to Atlas
+
+```
+ssh irma-atlas.u-strasbg.fr -l <your login>
+
+```
+
 ### build tutorial
 ```
 # set FEELPP_DIR to the directory where feel++ is installed
