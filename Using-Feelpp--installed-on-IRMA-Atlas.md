@@ -36,7 +36,9 @@ make -j10
 ```
 mkdir feel
 cd feel
-rsync -avz irma-atlas.u-strasbg.fr:/home/u2/<votre login>/feel/mymesh ./
+# to retreive the data from account atlas_mspreng associated to application
+# mymesh
+rsync -avz atlas_mpreng@irma-atlas.u-strasbg.fr:/home/atlas_home/atlas_mspreng/feel/mymesh ./
 ```
 ### build your own application myapp
 
