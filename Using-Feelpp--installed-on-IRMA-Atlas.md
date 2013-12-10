@@ -31,6 +31,13 @@ make -j10
 ./feelpp_doc_myintegrals
 ```
 
+#### Retrieve data from atlas
+
+```
+mkdir feel
+cd feel
+rsync -avz irma-atlas.u-strasbg.fr:/home/u2/<votre login>/feel/mymesh ./
+```
 ### build your own application myapp
 
 create file CMakeLists.txt with the following content. 
