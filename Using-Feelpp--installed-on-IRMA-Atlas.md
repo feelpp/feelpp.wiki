@@ -4,7 +4,9 @@
 
 ```
 ssh irma-atlas.u-strasbg.fr -l <your login>
-
+# once log in atlas
+# go to distribution unstable
+schroot -c unstable
 ```
 
 ### build tutorial
