@@ -13,6 +13,9 @@ schroot -c unstable
 ```
 # set FEELPP_DIR to the directory where feel++ is installed
 export FEELPP_DIR=/ssd/feelpp
+export PATH=/ssd/feelpp/bin/:$PATH
+# if the /ssd/<votre login> directory does not exist
+mkdir /ssd/<my login>/
 cd /ssd/<my login>/
 mkdir feelpp-tutorial
 cd feelpp-tutorial
