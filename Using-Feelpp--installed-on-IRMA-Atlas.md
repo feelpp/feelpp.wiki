@@ -15,6 +15,9 @@ schroot -c unstable
 export FEELPP_DIR=/ssd/feelpp
 export PATH=/ssd/feelpp/bin/:$PATH
 export LD_LIBRARY_PATH=$FEELPP_DIR/lib:$LD_LIBRARY_PATH
+
+# copy the last 3 lines in the file $HOME/.bashrc
+
 # if the /ssd/<votre login> directory does not exist
 mkdir /ssd/<my login>/
 cd /ssd/<my login>/
