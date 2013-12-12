@@ -130,3 +130,27 @@ echo "root-groups=" >> /etc/schroot/schroot.conf #No one is allowed to access sc
 echo "profile=$version"_"$arch" >> /etc/schroot/schroot.conf #files in /etc/schroot/$version_$base will be sourced at startup
 echo "personality=linux" >> /etc/schroot/schroot.conf
 ```
+
+# Prompt displaying the chroot if so
+
+## bash
+Even if then script is defined on irma-atlas, you may be interested in using it elsewhere - if you have overwritten it by example.
+```
+# set variable identifying the chroot you work in (used in the prompt below)
+if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
+    debian_chroot=$(cat /etc/debian_chroot)
+    # set a fancy prompt (non-color, overwrite the one in /etc/profile)
+    PS1='${debian_chroot:+($debian_chroot) - }\u@\h:\w\$ '
+fi
+```
+## zsh
+You may define your PS1 environment variable like that - considering you have defined the others used variables:
+```
+# set variable identifying the chroot you work in (used in the prompt below)
+if [[ -a "/etc/debian_chroot" ]]; then
+  cn="%{$fg[$date_colori]%}$(cat /etc/debian_chroot)"
+  PS1="[$cn] * $root_color$user$end$root_color@$host$end$root_color:$cpath$end%# %b%u"
+else
+  PS1="$root_color$user$end$root_color@$host$end$root_color:$cpath$end%# %b%u"
+fi
+```
