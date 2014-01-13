@@ -51,8 +51,13 @@ Then you must export the CEI_HOME variable like previously explained (usually `/
 You can also check if the token available for EnSight is already taken by another person by using the `slimd8_status` command, if so you will have to wait for the person using EnSight to close the app.
 
 ### In a nutshell
-Export your CEI_HOME: `export CEI_HOME=/opt/CEI`
+Export your CEI_HOME: `export CEI_HOME=/opt/CEI`  
 Licence server: `/opt/CEI/license8/bin/slimd8_{start|status|stop}`
+
+### Note for OS X 10.9 Users
+There is a bug causing Ensight to crash on OS X 10.9.
+To solve it, set the following environment variable:  
+`setenv CEI_FONT_NOSYSTEMFONTS 1`
 
 ## Meshgems
 ### General description
@@ -66,9 +71,9 @@ The different tools provided by meshgems are all located in the following direct
 To launch one of them you just have to launch the corresponding `run_*` script.
 
 ### In a nutshell
-Licence server: `/opt/DISTENE/DLim/scripts/distene.sh {start|status|stop}`
-Optimize meshes: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-surfopt.sh`
-Clean meshes: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-cleaner.sh`
-Tetrahedralize: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-tetra.sh`
-Hexahedralize: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-hexa.sh`
+Licence server: `/opt/DISTENE/DLim/scripts/distene.sh {start|status|stop}`  
+Optimize meshes: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-surfopt.sh`  
+Clean meshes: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-cleaner.sh`  
+Tetrahedralize: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-tetra.sh`  
+Hexahedralize: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-hexa.sh`  
 Adapatative mesh generation: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-adapt.sh`
