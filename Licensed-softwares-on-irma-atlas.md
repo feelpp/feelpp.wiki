@@ -14,12 +14,14 @@ The application executables are all located in `/opt/allinea/tools/bin`, and som
 
 ### Remote connection
 If you want to use DDT or MAP remotely, you first have to install the application on your local computer. If the application you want to debug/profile is located in the main system (i.e. not chroots), no additional setup is required.  
-If your application is located in a chroot, you have to modify the way the local client will connect to irma-atlas, so that your application is launched in the correct chroot environment. To do so, you have to create/modify a file named `~/.allinea/remote-exec` and use the following template file:
+If your application is located in a chroot, you have to modify the way the local client will connect to irma-atlas, so that your application is launched in the correct chroot environment. To do so, you have to create/modify a file named `~/.allinea/remote-exec` and use the following template file:  
+    
     #!/bin/sh
     HOSTNAME=$1
     shift
     ssh $HOSTNAME schroot -c <chroot> $*
-Where <chroot> is the chroot environment in which you want to execute your application.
+
+Where `<chroot>` is the chroot environment in which you want to execute the application.
 
 ### In a nutshell
 Licence server: `/opt/allinea/tools/bin/licenceserver`   
