@@ -11,6 +11,11 @@ Once it is launched, you can check the server status with the following web page
 
 The application executables are all located in `/opt/allinea/tools/bin`, and some examples and documentation are respectively located in: `/opt/allinea/tools/examples` and `/opt/allinea/tools/doc`.
 
+### In a nutshell
+Licence server: `/opt/allinea/tools/bin/licenceserver`   
+Checking the server: `http://irma-atlas:4241/status.html`  
+Applications: `/opt/allinea/tools/bin`
+
 ## Ensight Gold
 EnSight gold is a software for scientific visualization and data analysis. It is installed though the packaging system on irma-atlas. The licence provides one token of usage, i.e. one user can use EnSight gold at a given time.
 
