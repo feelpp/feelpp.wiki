@@ -29,6 +29,7 @@ Checking the server: `http://irma-atlas:4241/status.html`
 Applications: `/opt/allinea/tools/bin`
 
 ## Ensight Gold
+### General description
 EnSight gold is a software for scientific visualization and data analysis. It is installed though the packaging system on irma-atlas. The licence provides one token of usage, i.e. one user can use EnSight gold at a given time.
 
 The licence server can be accessed by three commands (available for all users):  
@@ -49,7 +50,12 @@ Then you must export the CEI_HOME variable like previously explained (usually `/
 
 You can also check if the token available for EnSight is already taken by another person by using the `slimd8_status` command, if so you will have to wait for the person using EnSight to close the app.
 
+### In a nutshell
+Export your CEI_HOME: `export CEI_HOME=/opt/CEI`
+Licence server: `/opt/CEI/license8/bin/slimd8_{start|status|stop}`
+
 ## Meshgems
+### General description
 Meshgems is a collection of tools for mesh processing: optimizing, cleaning, tetrahedralizing, hexahedralizing and adapting 3D meshes. The licence provides one token of usage per tool, i.e. only one user can use one of the tools at a given time.
 
 The licence server can be launched using the following commands (first check that nobody launched it with the status statement):  
@@ -59,3 +65,10 @@ The different tools provided by meshgems are all located in the following direct
 `/opt/DISTENE/MeshGems-1.2/Products/bin`
 To launch one of them you just have to launch the corresponding `run_*` script.
 
+### In a nutshell
+Licence server: `/opt/DISTENE/DLim/scripts/distene.sh {start|status|stop}`
+Optimize meshes: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-surfopt.sh`
+Clean meshes: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-cleaner.sh`
+Tetrahedralize: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-tetra.sh`
+Hexahedralize: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-hexa.sh`
+Adapatative mesh generation: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-adapt.sh`
