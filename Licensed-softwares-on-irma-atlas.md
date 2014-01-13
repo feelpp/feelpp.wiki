@@ -2,6 +2,7 @@
 There are several licensed softwares that are installed on irma-atlas. They usually require the launch of a license server to operate.
 
 ## DDT/MAP
+### General description
 DDT and MAP are tools that help debugging and profiling multi-threaded and multi-processes applications. The licence provides service for up to 8 processes or 8 users.
 
 They both require the same licence server to be launched prior to execution. The licence server is the following executable and does not require any options to be launched:   
@@ -10,6 +11,15 @@ Once it is launched, you can check the server status with the following web page
 `http://irma-atlas:4241/status.html`
 
 The application executables are all located in `/opt/allinea/tools/bin`, and some examples and documentation are respectively located in: `/opt/allinea/tools/examples` and `/opt/allinea/tools/doc`.
+
+### Remote connection
+If you want to use DDT or MAP remotely, you first have to install the application on your local computer. If the application you want to debug/profile is located in the main system (i.e. not chroots), no additional setup is required.  
+If your application is located in a chroot, you have to modify the way the local client will connect to irma-atlas, so that your application is launched in the correct chroot environment. To do so, you have to create/modify a file named `~/.allinea/remote-exec` and use the following template file:
+    #!/bin/sh
+    HOSTNAME=$1
+    shift
+    ssh $HOSTNAME schroot -c <chroot> $*
+Where <chroot> is the chroot environment in which you want to execute your application.
 
 ### In a nutshell
 Licence server: `/opt/allinea/tools/bin/licenceserver`   
