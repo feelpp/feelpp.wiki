@@ -35,4 +35,4 @@ in GitHub that facilitates collaborative work.
  * [Handle multiple Feel++ installation](wiki/Multiple-Install)
  * [Installing clang 3.3 from scratch](wiki/Installing-clang-3.3-from-scratch)
  * [Presentation of irma-atlas & chroot](wiki/Chroot-on-irma-atlas)
- * [Licensed softwares on irma-atlas](wiki/Licensed-softwares-on-irma-atlas)
+ * [Licensed software on irma-atlas](wiki/Licensed-software-on-irma-atlas)
