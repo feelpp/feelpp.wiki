@@ -154,3 +154,13 @@ else
   PS1="$root_color$user$end$root_color@$host$end$root_color:$cpath$end%# %b%u"
 fi
 ```
+
+#Changing mpi implementation.
+
+That section is for memory, please do not try it.
+```
+update-alternatives --list mpi
+update-alternatives --set mpi /usr/include/mpich
+update-alternatives --list mpirun
+update-alternatives --set mpirun /usr/include/mpich
+```
