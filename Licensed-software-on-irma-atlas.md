@@ -1,5 +1,5 @@
 ## General
-There are several licensed softwares that are installed on irma-atlas. They usually require the launch of a license server to operate.
+There are several licensed software that are installed on irma-atlas. They usually require the launch of a license server to operate.
 
 ## DDT/MAP
 ### General description
