@@ -183,7 +183,7 @@ Screen is a windows manager that let you create virtual terminals in several pro
 
 - Run a program in the background:
 ```Shell
-screen     # open shell in a virtual window
+screen     # open shell in a virtual window (BEFORE using chroot!)
 screen -d  # detach your virtual terminal
 ```
 You can now exit from your ssh session.
