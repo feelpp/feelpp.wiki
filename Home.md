@@ -13,6 +13,11 @@
 
  * [PETSc command line options](wiki/PETScCommandLineOptions)
 
+## Atlas
+
+ * [Presentation of irma-atlas & chroot](wiki/Chroot-on-irma-atlas)
+ * [Licensed software on irma-atlas](wiki/Licensed-software-on-irma-atlas)
+
 ## Git
  * [Git and Feel++](wiki/Git)
 
@@ -34,5 +39,3 @@ in GitHub that facilitates collaborative work.
  * [Install gmsh from source](wiki/gmsh)
  * [Handle multiple Feel++ installation](wiki/Multiple-Install)
  * [Installing clang 3.3 from scratch](wiki/Installing-clang-3.3-from-scratch)
- * [Presentation of irma-atlas & chroot](wiki/Chroot-on-irma-atlas)
- * [Licensed software on irma-atlas](wiki/Licensed-software-on-irma-atlas)
