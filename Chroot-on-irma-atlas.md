@@ -175,7 +175,7 @@ ssh user@host "nohup script1 > /dev/null 2>&1 &; nohup script2; ..."
 
 Note: Be careful, you can't use nohup in your ssh session. Why ?
 When you exit your ssh session, a SIGTERM signal is sent which will close all
-process with the user PID (Even background ones).
+process with the user UID (Even background ones).
 
 ### Screen (recommended)
 Screen is a windows manager that let you create virtual terminals in several process.
