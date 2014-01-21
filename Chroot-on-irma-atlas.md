@@ -164,3 +164,50 @@ update-alternatives --set mpi /usr/include/mpich
 update-alternatives --list mpirun
 update-alternatives --set mpirun /usr/include/mpich
 ```
+
+#Run a program in the background
+
+### Nohup
+One way is to send the scripts out of the ssh session using this command
+```
+ssh user@host "nohup script1 > /dev/null 2>&1 &; nohup script2; ..."
+```
+
+Note: Be careful, you can't use nohup in your ssh session. Why ?
+When you exit your ssh session, a SIGTERM signal is sent which will close all
+process with the user PID (Even background ones).
+
+### Screen (recommended)
+Screen is a windows manager that let you create virtual terminals in several process.
+(See the [Manual](http://www.gnu.org/software/screen/manual/screen.html) for full details)
+
+- Run a program in the background:
+```Shell
+screen     # open shell in a virtual window
+screen -d  # detach your virtual terminal
+```
+You can now exit from your ssh session.
+
+- To recover your virtual terminal, use
+```Shell
+screen -r
+```
+- To list all available windows, type
+```Shell
+screen -ls
+```
+There are many shortcuts you can use. Some of them are sumed up here:
+- `<ctrl+a>` `<?>` Displays commands infos
+- `<ctrl+a>` `<:>` Enter to the command prompt of screen
+- `<ctrl+a>` `<">` Window list
+- `<ctrl+a>` `<0>` opens window 0
+- `<ctrl+a>` `<c>` Create a new window
+- `<ctrl+a>` `<S>` Split current region into two regions
+- `<ctrl+a>` `<tab>` Switch the input focus to the next region
+- `<ctrl+a>` `<ctrl+a>` Toggle between current and previous region
+- `<ctrl+a>` `<Esc>` Enter copy Mode
+- `ctrl+a>` `<Q>` Close all regions but the current one
+- `<ctrl+a>` `<X>` Close the current region
+- `<ctrl+a>` `<d>` Detach from the current screen session
+
+See [Manual](http://www.gnu.org/software/screen/manual/screen.html) for other features.
