@@ -31,24 +31,32 @@ Applications: `/opt/allinea/tools/bin`
 ## Ensight Gold
 ### General description
 EnSight gold is a software for scientific visualization and data analysis. It is installed though the packaging system on irma-atlas. The licence provides one token of usage, i.e. one user can use EnSight gold at a given time.
+#### Local usage (on irma-atlas)
+In order to use EnSight, you have to put in your bashrc (on irma-atlas)
+`export CEI_HOME=/opt/CEI `
 
-The licence server can be accessed by three commands (available for all users):  
+To use EnSight via an exported display, simply use:
+`ensight`
+
+If you encountered problems, check:
+- if the server is running
 `/opt/CEI/license8/bin/slimd8_{start|status|stop}`
 
-But before using the license server, you must first export a variable named CEI_HOME pointing to the root directory of the license server:  
-`export CEI_HOME=/opt/CEI`  
-(to simplify the process, you can put it in your .bashrc file)
+- if no one is using it.
 
-If you want to use EnSight, first check if the licence server is launched with `slimd8_status`, and launch it if necessary with `slimd8_start`.
+#### On your own computer
 
-You should also be able to use EnSight on your local computer, because we are using a floating license. There are two type of licence for EnSight: node-locked and floating licenses. Node-locked licenses only allow the launch of EnSight on the node for which the license was bought and floating licenses are shared licenses that allow to launch EnSight from an other computer (authenticating through the server licence on irma-atlas).
+-On linux, put it in your bashrc:
+`export CEI_HOME=/opt/CEI/`
+-On MacOs:
+`export CEI_HOME=/Applications/CEI`
 
-To install EnSight and the license server on your local computer, just follow the links below:  
-`http://www.ceisoftware.com/download-slim/`  
+Download and install EnSight:
 `http://www.ceisoftware.com/download/`  
-Then you must export the CEI_HOME variable like previously explained (usually `/opt/CEI` on Linux or `/Applications/CEI` on MacOS), and copy the licence key from irma-atlas. The key is the file named: `/opt/CEI/licence8/slim8.key` and must be copied in `${CEI_HOME}/licence8` on your local computer. Then you should be all set to use EnSight either locally or remotely.
 
-You can also check if the token available for EnSight is already taken by another person by using the `slimd8_status` command, if so you will have to wait for the person using EnSight to close the app.
+You have now to copy the licence file in your own directory.
+Considering the CEI_HOME variable is set in your environment:
+`scp username@irma-atlas:/opt/CEI/license8/slim8.key $CEI_HOME/license8/slmi8.key`
 
 ### In a nutshell
 Export your CEI_HOME: `export CEI_HOME=/opt/CEI`  
