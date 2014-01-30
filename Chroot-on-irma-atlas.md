@@ -104,7 +104,7 @@ and once you've entered the chrooted env:
 export DISPLAY=`what the echo tells you`
 ```
 
-# Used script on irma-atlas to set up a chroot
+# Script used on irma-atlas to set up a chroot - ADMIN ONLY
 ```bash
 arch=amd64
 version=stable
