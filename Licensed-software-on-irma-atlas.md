@@ -1,15 +1,13 @@
 ## General
-There are several licensed software that are installed on irma-atlas. They usually require the launch of a license server to operate.
+There are several licensed software that are installed on irma-atlas. All of them require the launch of a licence server (They are automatically launched using startup scripts).
 
 ## DDT/MAP
 ### General description
 DDT and MAP are tools that help debugging and profiling multi-threaded and multi-processes applications. The licence provides service for up to 8 processes or 8 users.
 
-They both require the same licence server to be launched prior to execution. The licence server has to be launched on irma-atlas (The licence is bound to it). Then you can either use the tools via export display on irma-atlas or using a remote client launched on your local computer.
+The licence server is automatically launched on irma-atlas (The licence is bound to irma-atlas). Then you can either use the tools via export display on irma-atlas or use a remote client launched on your local computer.
 
-The licence server is the following executable and does not require any options to be launched:   
-`/opt/allinea/tools/bin/licenceserver`  
-Once it is launched, you can check the server status with the following web page:  
+You can check the server occupancy on the following web page:  
 `http://irma-atlas:4241/status.html`
 
 The application executables are all located in `/opt/allinea/tools/bin`, and some examples and documentation are respectively located in: `/opt/allinea/tools/examples` and `/opt/allinea/tools/doc`.
@@ -25,9 +23,8 @@ If your application is located in a chroot, you have to modify the way the local
 
 Where `<chroot>` is the chroot environment in which you want to execute the application.
 
-### In a nutshell
-Licence server: `/opt/allinea/tools/bin/licenceserver`   
-Checking the server: `http://irma-atlas:4241/status.html`  
+### In a nutshell  
+Checking the availability: `http://irma-atlas:4241/status.html`  
 Applications: `/opt/allinea/tools/bin`
 
 ## Ensight Gold
@@ -40,29 +37,29 @@ In order to use EnSight, you have to put in your bashrc (on irma-atlas)
 To use EnSight via an exported display, simply use:
 `ensight`
 
-If you encountered problems, check:
+If you encounter problems, check:
 - if the server is running
-`/opt/CEI/license8/bin/slimd8_{start|status|stop}`
+`/opt/CEI/license8/bin/slimd8_status`
 
 - if no one is using it.
 
 #### On your own computer
+
+Download and install EnSight:
+`http://www.ceisoftware.com/download/`  
 
 -On linux, put it in your bashrc:
 `export CEI_HOME=/opt/CEI/`
 -On MacOs:
 `export CEI_HOME=/Applications/CEI`
 
-Download and install EnSight:
-`http://www.ceisoftware.com/download/`  
-
 You have now to copy the licence file in your own directory.
 Considering the CEI_HOME variable is set in your environment:
-`scp username@irma-atlas:/opt/CEI/license8/slim8.key $CEI_HOME/license8/slmi8.key`
+`scp username@irma-atlas:/opt/CEI/license8/slim8.key $CEI_HOME/license8/slim8.key`
 
 ### In a nutshell
 Export your CEI_HOME: `export CEI_HOME=/opt/CEI`  
-Licence server: `/opt/CEI/license8/bin/slimd8_{start|status|stop}`
+Checking the availabilty: `/opt/CEI/license8/bin/slimd8_status`
 
 ### Note for OS X 10.9 Users
 There is a bug causing Ensight to crash on OS X 10.9.
@@ -73,15 +70,15 @@ To solve it, set the following environment variable:
 ### General description
 Meshgems is a collection of tools for mesh processing: optimizing, cleaning, tetrahedralizing, hexahedralizing and adapting 3D meshes. The licence provides one token of usage per tool, i.e. only one user can use one of the tools at a given time.
 
-The licence server can be launched using the following commands (first check that nobody launched it with the status statement):  
-`/opt/DISTENE/DLim/scripts/distene.sh {start|status|stop}`
+You can check the availability of each application using the following command (in the main system, not chroots):
+`/opt/DISTENE/DLim/scripts/distene.sh status`
 
 The different tools provided by meshgems are all located in the following directory:
 `/opt/DISTENE/MeshGems-1.2/Products/bin`
 To launch one of them you just have to launch the corresponding `run_*` script.
 
 ### In a nutshell
-Licence server: `/opt/DISTENE/DLim/scripts/distene.sh {start|status|stop}`  
+Checking the availability: `/opt/DISTENE/DLim/scripts/distene.sh status`  
 Optimize meshes: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-surfopt.sh`  
 Clean meshes: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-cleaner.sh`  
 Tetrahedralize: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-tetra.sh`  
