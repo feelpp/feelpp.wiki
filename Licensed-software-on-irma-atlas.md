@@ -5,7 +5,9 @@ There are several licensed software that are installed on irma-atlas. They usual
 ### General description
 DDT and MAP are tools that help debugging and profiling multi-threaded and multi-processes applications. The licence provides service for up to 8 processes or 8 users.
 
-They both require the same licence server to be launched prior to execution. The licence server is the following executable and does not require any options to be launched:   
+They both require the same licence server to be launched prior to execution. The licence server has to be launched on irma-atlas (The licence is bound to it). Then you can either use the tools via export display on irma-atlas or using a remote client launched on your local computer.
+
+The licence server is the following executable and does not require any options to be launched:   
 `/opt/allinea/tools/bin/licenceserver`  
 Once it is launched, you can check the server status with the following web page:  
 `http://irma-atlas:4241/status.html`
