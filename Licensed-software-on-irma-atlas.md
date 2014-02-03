@@ -32,9 +32,6 @@ Applications: `/opt/allinea/tools/bin`
 ### General description
 EnSight gold is a software for scientific visualization and data analysis. It is installed though the packaging system on irma-atlas. The licence provides one token of usage, i.e. one user can use EnSight gold at a given time.
 #### Local usage (on irma-atlas)
-In order to use EnSight, you have to put in your bashrc (on irma-atlas)
-`export CEI_HOME=/opt/CEI `
-
 To use EnSight via an exported display, simply use:
 `ensight`
 
@@ -49,7 +46,7 @@ If you encounter problems, check:
 Download and install EnSight:
 `http://www.ceisoftware.com/download/`  
 
--On linux, put it in your bashrc:
+-On linux, put it in your bashrc (set as default on irma-atlas):
 `export CEI_HOME=/opt/CEI/`
 -On MacOs:
 `export CEI_HOME=/Applications/CEI`
