@@ -62,7 +62,7 @@ Checking the availabilty: `/opt/CEI/license8/bin/slimd8_status`
 ### Note for OS X 10.9 Users
 There is a bug causing Ensight to crash on OS X 10.9.
 To solve it, set the following environment variable:  
-`setenv CEI_FONT_NOSYSTEMFONTS 1`
+`export CEI_FONT_NOSYSTEMFONTS=1`
 
 ## Meshgems
 ### General description
