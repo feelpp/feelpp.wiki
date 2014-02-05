@@ -8,8 +8,7 @@ DDT and MAP are tools that help debugging and profiling multi-threaded and multi
 
 The licence server is automatically launched on irma-atlas (The licence is bound to irma-atlas). Then you can either use the tools via export display on irma-atlas or use a remote client launched on your local computer.
 
-You can check the server occupancy on the following web page:  
-`http://irma-atlas:4241/status.html`
+You can check the server occupancy on the [following web page](http://irma-atlas:4241/status.html)
 
 The application executables are all located in `/opt/allinea/tools/bin`, and some examples and documentation are respectively located in: `/opt/allinea/tools/examples` and `/opt/allinea/tools/doc`.
 
