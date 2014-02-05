@@ -14,7 +14,7 @@ You can check the server occupancy on the following web page:
 The application executables are all located in `/opt/allinea/tools/bin`, and some examples and documentation are respectively located in: `/opt/allinea/tools/examples` and `/opt/allinea/tools/doc`.
 
 ### Remote connection
-If you want to use DDT or MAP remotely, you first have to install the application on your local computer. If the application you want to debug/profile is located in the main system (i.e. not chroots), no additional setup is required.  
+If you want to use DDT or MAP remotely, you first have [to install](http://www.allinea.com/products/downloads) the application on your local computer. If the application you want to debug/profile is located in the main system (i.e. not chroots), no additional setup is required.  
 If your application is located in a chroot, you have to modify the way the local client will connect to irma-atlas, so that your application is launched in the correct chroot environment. To do so, you have to create/modify a file named `~/.allinea/remote-exec` and use the following template file:  
     
     #!/bin/sh
