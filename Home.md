@@ -19,7 +19,7 @@
  * [Licensed software on irma-atlas](wiki/Licensed-software-on-irma-atlas)
 
 ## Git
- * [Git and Feel++](wiki/Git)
+ * [Git on PRACE SuperComputer](wiki/Git)
 
 ### GitHub issues
 
