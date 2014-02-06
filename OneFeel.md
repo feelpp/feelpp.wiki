@@ -2,7 +2,7 @@
 The Onefeel project started as a student project. The aim was to integrate Feel++ applications and Gmsh through an interface named OneLab.
 OneLab allows a Feel++ application to act as black box with inputs and outputs. The inputs are the configuration parameters of the application, which is made of the application-specific and the Feel++ parameters. The output is a msh file.
 This project works in two steps:
-* First, the application is called with the `--onelab` option, that generates tne necessary Onelab configuration files;
+* First, the application is called with the `--generate-ol` option, that generates the necessary Onelab configuration files;
 * Then Gmsh is launched with the set of options previously defined by Onelab.
 
 ## How to use it
