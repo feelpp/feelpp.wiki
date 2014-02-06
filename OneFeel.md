@@ -17,4 +17,4 @@ Furthermore, subsequent execution of an application will read back the previousl
 - The parallel MPI version of an application cannot be used with Onefeel, the code isn't functional yet for it;
 - Only a local application can be executed;
 - Pay attention to the fact that the file used as input for the Feel++ application is the file specified in the `gmsh.filename` option. If you create a geo file in the interface of Gmsh, don't forget to save it and specify it in the options;
-- The output file read by Gmsh must be named `àpplicationname-1_0.msh`, where application name is generally the last component of the executable name, e.g. in the case of feelpp_doc_myfunctionspace, the application name is myfunctionspace.
+- The output file read by Gmsh must be named `applicationname-1_0.msh`, where application name is generally the last component of the executable name, e.g. in the case of feelpp_doc_myfunctionspace, the application name is myfunctionspace.
