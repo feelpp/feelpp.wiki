@@ -1,0 +1,2 @@
+The Onefeel project started as a student project. The aim was to integrate Feel++ applications and Gmsh through an interface named OneLab.
+OneLab allows a Feel++ application to act as black box with inputs and outputs.
