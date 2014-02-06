@@ -8,7 +8,7 @@
  * [Documenting the Code](wiki/Documenting-the-Code)  
  * [Mesh adaptation](wiki/FeelppMeshAdaptation)
  * [Feel++ on Homebrew](wiki/Homebrew)
- * [OneFeel project: Interfacing Feel++ with Gmsh](wiki/OneFeel)
+ * [OneFeel: Interfacing Feel++ with Gmsh](wiki/OneFeel)
 
 ### PETSc
 
