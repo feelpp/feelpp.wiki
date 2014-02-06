@@ -7,7 +7,7 @@ This project works in two steps:
 
 ## How to use it
 The project consists in one script located in `<feelpp_repository_root>/scripts/onelab/` and named `onefeel.sh`. The launching syntax is the following, considering that you are in the `<feelpp_repository_root>/scripts/onelab` directory:
-```./onefeel <application_executable> [application_option]```
+```./onefeel.sh <application_executable> [application_option]```
 
 The optional [application_option] flags allows the user to specify custom option values for the application. This allows to override the default values specified in Feel++ and the application options.
 
