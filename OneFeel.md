@@ -11,7 +11,7 @@ The project consists in one script located in `<feelpp_repository_root>/scripts/
 
 The optional [application_option] flags allows the user to specify custom option values for the application. This allows to override the default values specified in the application.
 
-Furthermore, subsequent execution of an application will read back the previously written Onelab configuration file, so configuration values are kept from an execution to an other, unless overriden by options specified on the command line. To return to the default Feel++ values, you can delete the files named àpplicationname.ol`, àpplicationname.cfg.ol`
+Furthermore, subsequent execution of an application will read back the previously written Onelab configuration file, so configuration values are kept from an execution to an other, unless overriden by options specified on the command line. To return to the default Feel++ values, you can delete the files named `applicationname.ol`, `applicationname.ol.save`, `applicationname.onelab.cfg.ol` and `applicationname.onelab.cfg`.
 
 # Known issues
 - The parallel MPI version of an application cannot be used with Onefeel, the code isn't functional yet for it;
