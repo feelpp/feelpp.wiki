@@ -6,16 +6,19 @@ Si un serveur de calcul ne permet pas la récupération d'un répertoire git (av
 une solution consiste à créer un répertoire intermédiaire dit bare.
 On appelle A le serveur d'accès ou la machine local et B le serveur de calcul.
 
+Assurez-vous que git soit disponible sur B. Pour Supermuc, rajoutez `module load git` dans le `$HOME/.bashrc`
+
 ### Initialisation
 
 On commence par créer le répertoire bare sur B :
 ```
-mkdir github-bare
+mkdir github-bare; cd github-bare
 git --bare init feelpp
 ```
 sur la machine A, on récupère le répertoire git standard et on ajoute le répertoire bare de la machine B comme remote en lui donnant un nom (ex myname) :
 ```html
 git clone https://github.com/feelpp/feelpp.git
+cd feelpp
 git remote add <myname> ssh://<login>@<addresseDeB>/home/.../github-bare/feelpp
 ```
 Si un port (ex 32023)  est nécessaire pour l'accès à la machine B, on a alors :
