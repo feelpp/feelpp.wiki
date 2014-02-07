@@ -1,10 +1,36 @@
-# Git
+# Comment récupérer un dépôt GIT sans `git clone`
 
-## Git on PRACE SuperComputer
+On appelle A le serveur d'accès ou la machine local et B le serveur de calcul.
+
+## Tunnel SSH
+
+Sur A (avec xxx entre 10 000 et 65 535):
+```
+ssh -R xxx:github.com:9418 <Your Login>@supermuc.lrz.de
+```
+Sur B:
+```
+git clone git://localhost:xxx/git/git
+```
+On peut donc depuis B faire des pull/push.
+
+## SSHFS
+
+On monte en sshfs le $HOME de B sur A.
+
+Sur A:
+```
+sshfs -o workaround=rename <Your Login>@supermuc.lrz.de: <Mount Point>
+cd <Mount Point>; git clone ...
+```
+Maintenant, sur B, on trouve dans le $HOME le clone désiré.
+
+On peut donc modifier le code depuis B et faire des push/pull depuis A.
+
+## Git Bare
 
 Si un serveur de calcul ne permet pas la récupération d'un répertoire git (avec git clone),
 une solution consiste à créer un répertoire intermédiaire dit bare.
-On appelle A le serveur d'accès ou la machine local et B le serveur de calcul.
 
 Assurez-vous que git soit disponible sur B. Pour Supermuc, rajoutez `module load git` dans le `$HOME/.bashrc`
 
