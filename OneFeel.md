@@ -5,6 +5,9 @@ This project works in two steps:
 * First, the application is called with the `--generate-ol` option, that generates the necessary Onelab configuration files;
 * Then Gmsh is launched with the set of options previously defined by Onelab.
 
+Example of resulting interface:
+![Onefeel example](https://drive.google.com/file/d/0B_O9zQtVIBI6bXNENDN3ajhmYnM/edit?usp=sharing)
+
 ## How to use it
 The project consists in one script located in `<feelpp_repository_root>/scripts/onelab/` and named `onefeel.sh`. The launching syntax is the following, considering that you are in the `<feelpp_repository_root>/scripts/onelab` directory:
 ```./onefeel.sh <application_executable> [application_option]```
