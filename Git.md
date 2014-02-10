@@ -12,7 +12,6 @@ Sur B:
 ```
 git clone git://localhost:xxx/git/git
 ```
-On peut donc depuis B faire des pull/push.
 
 ## SSHFS
 
@@ -26,6 +25,8 @@ cd <Mount Point>; git clone ...
 Maintenant, sur B, on trouve dans le $HOME le clone désiré.
 
 On peut donc modifier le code depuis B et faire des push/pull depuis A.
+
+L'idée finale est de faire le clone via un tunnel ssh puis les push/pull en NFS.
 
 ## Git Bare
 
