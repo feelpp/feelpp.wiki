@@ -28,20 +28,20 @@ export mpiBuildType=-ompiRebuild
 
 if [ $mpiBuildType == -mpi.ibm.1.3_gcc ]
 then
-    echo "load mpi.ibm.1.3_gcc"
+    #echo "load mpi.ibm.1.3_gcc"
     module load poe/1.3
     module load mpi.ibm/1.3_gcc
 elif [ $mpiBuildType == -mpi.intel.4.1_gcc ]
 then
-    echo "load mpi.intel/4.1_gcc"
+    #echo "load mpi.intel/4.1_gcc"
     module load mpi.intel/4.1_gcc
 elif [ $mpiBuildType == -mpi.ompi.1.6_gcc ]
 then
-    echo "load mpi.ompi/1.6/gcc"
+    #echo "load mpi.ompi/1.6/gcc"
     module load mpi.ompi/1.6/gcc
 elif [ $mpiBuildType == -ompiRebuild ]
 then
-    echo "load ompiRebuild"
+    #echo "load ompiRebuild"
 fi
 
 export packagesBaseDir=/gpfs/work/pr89me/pr3da299/build.packages/
