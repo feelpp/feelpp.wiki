@@ -36,7 +36,7 @@ Applications: `/opt/allinea/tools/bin`
 EnSight gold is a software for scientific visualization and data analysis. It is installed though the packaging system on irma-atlas. The licence provides one token of usage, i.e. one user can use EnSight gold at a given time.
 #### Local usage (on irma-atlas)
 To use EnSight via an exported display, simply use:
-`ensight`
+`ensight100`
 
 If you encounter problems, check:
 - if the server is running
