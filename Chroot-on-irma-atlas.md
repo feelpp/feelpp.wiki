@@ -76,6 +76,17 @@ It is recommended to use /ssd to compile and run and /data to store your informa
 Be careful, /data is not backuped!
 It has a raid filesystem.
 
+# Connect to Atlas
+
+## From the University
+`ssh <user>@irma-atlas`
+## From the outside
+You have to provide us your ip adresse to let you come in.
+`ssh <user>@irma-atlas.u-strasbg.fr `
+### Through a VPN
+If you have set up a VPN - that is you have multiple interfaces on your system - you have to specify the one which has the ip you have given, that is:
+`ssh -b <your.ip.adress> <user>@irma-atlas.u-strasbg.fr`
+
 # I want X11
 
 ## First option
