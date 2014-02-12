@@ -17,7 +17,7 @@
 ## Atlas
 
  * [Presentation of irma-atlas & chroot](wiki/Chroot-on-irma-atlas)
- * [Licensed software on irma-atlas](wiki/Licensed-software-on-irma-atlas)
+ * [Licensed software on irma-atlas](wiki/Licensed-software-on-irma-atlas-(DDT-MAP-&-EnSight))
 
 ## Git
  * [Git on PRACE SuperComputer](wiki/Git)
