@@ -40,3 +40,5 @@ in GitHub that facilitates collaborative work.
  * [Install gmsh from source](wiki/gmsh)
  * [Handle multiple Feel++ installation](wiki/Multiple-Install)
  * [Installing clang 3.3 from scratch](wiki/Installing-clang-3.3-from-scratch)
+ * [Installing Salome with MeshGems plugins](wiki/Salome_with_meshgems)
+ * [Installing MeshGems plugins for Ensight](wiki/MeshGems_ensight)
