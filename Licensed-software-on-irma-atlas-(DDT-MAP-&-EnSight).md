@@ -67,7 +67,7 @@ There is a bug causing Ensight to crash on OS X 10.9. To solve it, you can proce
 - If you are launching it through Spotlight/Finder/..., execute the following command in a terminal:  
 `launchctl setenv CEI_FONT_NOSYSTEMFONTS 1`  
 Or create the `/etc/launchd.conf` file and put:  
-`setenv CEI_FONT_NOSYSTEMFONTS 1`
+`setenv CEI_FONT_NOSYSTEMFONTS 1`  
 For the setenv to survive reboots.
 
 - If you are launching it through a shell, set the following environment variable:  
