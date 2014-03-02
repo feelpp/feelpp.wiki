@@ -5,7 +5,7 @@
 
  * [Feel++ Online Documentation](http://feelpp.github.io/feelpp/index.html)
  * [Coding Style](wiki/FeelppCodingStyles)
- * [Documenting the Code](wiki/Documenting-the-Code)  
+ * [Documenting the Code](wiki/Documenting-the-Code)
  * [Mesh adaptation](wiki/FeelppMeshAdaptation)
  * [Feel++ on Homebrew](wiki/Homebrew)
  * [OneFeel: Interfacing Feel++ with Gmsh](wiki/OneFeel)
@@ -18,6 +18,9 @@
 
  * [Presentation of irma-atlas & chroot](wiki/Chroot-on-irma-atlas)
  * [Licensed software on irma-atlas](wiki/Licensed-software-on-irma-atlas-(DDT-MAP-&-EnSight))
+ * [DDT/MAP](wiki/ddt-map)
+ * [Ensight](wiki/ensight)
+ * [MeshGems](wiki/meshgems)
 
 ## Git
  * [Git on PRACE SuperComputer](wiki/Git)
