@@ -1,4 +1,4 @@
-# Feel++ Users
+# Wiki for Feel++ Users
 
 ## Feel++
 
@@ -22,7 +22,7 @@ in GitHub that facilitates collaborative work.
 [Information on GitHub Features](https://github.com/blog/category/ship)
 
 
-# Feel++ Core Team Wiki
+# Wiki for Feel++ Core Team
 
 ## Atlas
 
