@@ -35,7 +35,7 @@ The server needs to access the default port 1106 which is blocked by the firewal
 - On the client machine and run
 ```ensight100.client -cm```
 - In another terminal, connect to irma-atlas
-```ssh 1106:localhost:1106 username@irma-atlas```
+```ssh -R 1106:localhost:1106 username@irma-atlas```
 - Finally run the ensight server on irma atlas
 ```ensight100.server -c localhost```
 
