@@ -1,7 +1,7 @@
 Feel++ is available on various platforms
 
  - Debian
- - Ubuntu
+ - Ubuntu Personal Package Archive
    - Trusty
    - Precise
 
@@ -21,7 +21,7 @@ apt-get install libfeel++-dev
 
 # Ubuntu Feel++ Personal Pacage Archive
 
-## 
+## Trusty
 
 ## Precise
 
