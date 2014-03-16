@@ -30,14 +30,18 @@ Export your CEI_HOME: `export CEI_HOME=/opt/CEI`
 Checking the availabilty: `/opt/CEI/license8/bin/slimd8_status`
 
 ## Remote connection
+### Client machine
+- Run the ensight client
+```
+ensight100.client -cm
+```
+### Cluster machine
+- Retrieve the client hostname. Just type `who -m`, the information is located inside the parenthesis.
+- Run the ensight server precising the client to be connected
+```
+ensight100.server -c <client-hostname>
+```
 
-The server needs to access the default port 1106 which is blocked by the firewall due to the security policy. A solution is to create a tunnel ssh:
-- On the client machine and run
-```ensight100.client -cm```
-- In another terminal, connect to irma-atlas
-```ssh 1106:localhost:1106 username@irma-atlas```
-- Finally run the ensight server on irma atlas
-```ensight100.server -c localhost```
 
 ## Note for OS X 10.9 Users
 There is a bug causing Ensight to crash on OS X 10.9. To solve it, you can proceed in several ways.

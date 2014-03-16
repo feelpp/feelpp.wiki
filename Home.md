@@ -1,4 +1,4 @@
-# Feel++ Users
+# Wiki for Feel++ Users
 
 ## Feel++
 
@@ -6,7 +6,7 @@
  * [Coding Style](wiki/FeelppCodingStyles)
  * [Documenting the Code](wiki/Documenting-the-Code)
  * [Mesh adaptation](wiki/FeelppMeshAdaptation)
- * [Feel++ on Homebrew](wiki/Homebrew)
+ * [Feel++ on MacOSX using Homebrew](wiki/Homebrew)
  * [OneFeel: Interfacing Feel++ with Gmsh](wiki/OneFeel)
 
 ### PETSc
@@ -22,7 +22,7 @@ in GitHub that facilitates collaborative work.
 [Information on GitHub Features](https://github.com/blog/category/ship)
 
 
-# Feel++ Core Team Wiki
+# Wiki for Feel++ Core Team
 
 ## Atlas
 

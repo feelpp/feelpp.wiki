@@ -96,7 +96,7 @@ rsync -urv username@irma-atlas:/where/i/store/my/files /where/i/want/them
 ```
 Consider the rsync as the default tool, do not switch to sshfs.
 
-## Second option
+## Second option - Not in chroot
 If you have to check your results from irma-atlas (on the host, not from the chrooted env), you can use 
 ````
 ssh -Y
@@ -107,11 +107,12 @@ to export the display.
 That is if you really need to launch specific X11 apps.
 On the host system, connected via ssh with the -Y option
 ```
+ssh -Y user@irma-atlas.u-strasbg.fr
 echo $DISPLAY
-xhost +local
 ```
 and once you've entered the chrooted env:
 ```
+schroot -c unstable
 export DISPLAY=`what the echo tells you`
 ```
 
