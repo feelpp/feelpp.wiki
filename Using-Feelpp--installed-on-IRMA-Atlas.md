@@ -11,10 +11,6 @@ schroot -c unstable
 
 ### build tutorial
 ```
-# set FEELPP_DIR to the directory where feel++ is installed
-
-# copy the last 3 lines in the file $HOME/.bashrc
-
 # if the /ssd/<votre login> directory does not exist
 mkdir /ssd/<my login>/
 cd /ssd/<my login>/
