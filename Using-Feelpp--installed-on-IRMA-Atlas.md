@@ -41,7 +41,7 @@ rsync -avz atlas_mpreng@irma-atlas.u-strasbg.fr:/home/atlas_home/atlas_mspreng/f
 create file CMakeLists.txt with the following content. 
 ```
 cmake_minimum_required(VERSION 2.8)
-set(CMAKE_MODULE_PATH "$ENV{FEELPP_DIR}/share/feel/cmake/modules/")
+set(CMAKE_MODULE_PATH "/usr/share/feel/cmake/modules/")
 Find_Package(Feel++)
 feelpp_add_application( loadmesh SRCS loadmesh.cpp INCLUDE_IN_ALL)
 ```
