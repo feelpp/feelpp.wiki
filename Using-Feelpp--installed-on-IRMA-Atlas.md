@@ -45,6 +45,11 @@ set(CMAKE_MODULE_PATH "/usr/share/feel/cmake/modules/")
 Find_Package(Feel++)
 feelpp_add_application( loadmesh SRCS loadmesh.cpp INCLUDE_IN_ALL)
 ```
+Then configure your Feel++ application using this command
+```
+cmake .
+```
+Note that `.` indicates that `CMakeLists.txt`  is in the current directory.
 
 The file loadmesh.cpp is a C++ file that will allow to load a mesh 
 ```
