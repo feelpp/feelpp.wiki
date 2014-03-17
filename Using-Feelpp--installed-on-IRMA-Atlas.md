@@ -12,9 +12,6 @@ schroot -c unstable
 ### build tutorial
 ```
 # set FEELPP_DIR to the directory where feel++ is installed
-export FEELPP_DIR=/ssd/feelpp
-export PATH=/ssd/feelpp/bin/:$PATH
-export LD_LIBRARY_PATH=$FEELPP_DIR/lib:$LD_LIBRARY_PATH
 
 # copy the last 3 lines in the file $HOME/.bashrc
 
@@ -24,7 +21,7 @@ cd /ssd/<my login>/
 mkdir feelpp-tutorial
 cd feelpp-tutorial
 # build the tutorial
-cmake -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_BUILD_TYPE=Release /ssd/feelpp/share/doc/feel/examples/
+cmake -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_BUILD_TYPE=Release /usr/share/doc/feel++-doc/examples/
 make -j10
 ```
 
