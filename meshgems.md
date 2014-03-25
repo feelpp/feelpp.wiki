@@ -11,8 +11,13 @@ To launch one of them you just have to launch the corresponding `run_*` script.
 
 ## In a nutshell
 Checking the availability: `/opt/DISTENE/DLim/scripts/distene.sh status`
+
 Optimize meshes: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-surfopt.sh`
+
 Clean meshes: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-cleaner.sh`
+
 Tetrahedralize: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-tetra.sh`
+
 Hexahedralize: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-hexa.sh`
+
 Adapatative mesh generation: `/opt/DISTENE/MeshGems-1.2/Products/bin/run_mg-adapt.sh`
