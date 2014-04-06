@@ -7,6 +7,10 @@
 [Budget and Quota](#budget)
 
 
+## Document from Cineca
+
+http://www.hpc.cineca.it/content/ibm-fermi-user-guide
+
 <a name="shell"/>
 ## Shell Environment
 
@@ -19,6 +23,11 @@ then type
 module avail
 ```
 to see all the available modules and in particular the Feel++ ones.
+
+Be careful, this supercomputer requires cross-compiling in order to build
+executables for the compute nodes. The current feelpp compilers are only for
+the front-end nodes. We need to recompile these compilers using the
+cross-compiler `bgq-gnu` or `bgq-xl`.
 
 <a name="ll"/>
 ## Example of Loadleveler script
