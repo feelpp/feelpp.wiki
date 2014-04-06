@@ -11,20 +11,13 @@ schroot -c unstable
 
 ### build tutorial
 ```
-# set FEELPP_DIR to the directory where feel++ is installed
-export FEELPP_DIR=/ssd/feelpp
-export PATH=/ssd/feelpp/bin/:$PATH
-export LD_LIBRARY_PATH=$FEELPP_DIR/lib:$LD_LIBRARY_PATH
-
-# copy the last 3 lines in the file $HOME/.bashrc
-
 # if the /ssd/<votre login> directory does not exist
 mkdir /ssd/<my login>/
 cd /ssd/<my login>/
 mkdir feelpp-tutorial
 cd feelpp-tutorial
 # build the tutorial
-cmake -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_BUILD_TYPE=Release /ssd/feelpp/share/doc/feel/examples/
+cmake -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_BUILD_TYPE=Release /usr/share/doc/feel++-doc/examples/
 make -j10
 ```
 
@@ -48,10 +41,15 @@ rsync -avz atlas_mpreng@irma-atlas.u-strasbg.fr:/home/atlas_home/atlas_mspreng/f
 create file CMakeLists.txt with the following content. 
 ```
 cmake_minimum_required(VERSION 2.8)
-set(CMAKE_MODULE_PATH "$ENV{FEELPP_DIR}/share/feel/cmake/modules/")
+set(CMAKE_MODULE_PATH "/usr/share/feel/cmake/modules/")
 Find_Package(Feel++)
 feelpp_add_application( loadmesh SRCS loadmesh.cpp INCLUDE_IN_ALL)
 ```
+Then configure your Feel++ application using this command
+```
+cmake .
+```
+Note that `.` indicates that `CMakeLists.txt`  is in the current directory.
 
 The file loadmesh.cpp is a C++ file that will allow to load a mesh 
 ```
