@@ -125,7 +125,7 @@ MY_CHROOT=/$base/$version/$arch
 mkdir -p $MY_CHROOT
 chgrp chroot $MY_CHROOT
 
-# Instal base system
+# Install base system
 cd /$base/$version
 debootstrap --arch $arch $version $MY_CHROOT http://http.debian.net/debian/
 
@@ -142,6 +142,9 @@ echo "root-groups=" >> /etc/schroot/schroot.conf #No one is allowed to access sc
 echo "profile=$version"_"$arch" >> /etc/schroot/schroot.conf #files in /etc/schroot/$version_$base will be sourced at startup
 echo "personality=linux" >> /etc/schroot/schroot.conf
 ```
+
+Change the timezone if not correctly set: (in the chroot)
+`sudo dpkg-reconfigure tzdata`
 
 # Prompt displaying the chroot if so
 
