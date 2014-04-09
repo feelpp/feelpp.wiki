@@ -143,7 +143,7 @@ echo "profile=$version"_"$arch" >> /etc/schroot/schroot.conf #files in /etc/schr
 echo "personality=linux" >> /etc/schroot/schroot.conf
 ```
 
-Change the timezone if not correctly set: (in the chroot)
+Change the timezone if not correctly set: (in the chroot)   
 `sudo dpkg-reconfigure tzdata`
 
 # Prompt displaying the chroot if so
