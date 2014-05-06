@@ -3,9 +3,9 @@
 ## Feel++
 
  * [Feel++ Online Documentation](http://feelpp.github.io/feelpp/index.html)
- * [Coding Style](wiki/FeelppCodingStyles)
- * [Documenting the Code](wiki/Documenting-the-Code)
- * [Mesh adaptation](wiki/FeelppMeshAdaptation)
+ * [Coding Style](FeelppCodingStyles)
+ * [Documenting the Code](Documenting-the-Code)
+ * [Mesh adaptation](FeelppMeshAdaptation)
  * [Feel++ on MacOSX using Homebrew](wiki/Homebrew)
  * [OneFeel: Interfacing Feel++ with Gmsh](wiki/OneFeel)
 
