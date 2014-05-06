@@ -2,7 +2,15 @@
  - [feelpp/homebrew](https://github.com/feelpp/homebrew)
  - [feelpp/homebrew-science](https://github.com/feelpp/homebrew-science)
 
-In order to build Feel++ from Homebrew, do the following:
+In order to build Feel++ from Homebrew, do the following prerequisite for Homebrew:
+ * install xcode and associated command line tools
+```
+xcode-select --install
+```
+ * install [Xquartz macosforge](https://xquartz.macosforge.org)
+
+Then just execute the following commands 
+
 ```
 ruby -e "$(curl -fsSL https://raw.github.com/feelpp/homebrew/go)"
 brew install open-mpi --c++11
