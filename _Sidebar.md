@@ -1,4 +1,4 @@
-# Wiki for Feel++ Users
+# Feel++ Users
 
 ## Feel++
 
@@ -19,7 +19,7 @@
  * [Information on GitHub Features](https://github.com/blog/category/ship)
 
 
-# Wiki for Feel++ Core Team
+# Feel++ Core Team
 
 ## Atlas
 
