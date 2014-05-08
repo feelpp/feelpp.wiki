@@ -9,7 +9,8 @@
 
 ## Document from Cineca
 
-http://www.hpc.cineca.it/content/ibm-fermi-user-guide
+ - http://www.hpc.cineca.it/content/ibm-fermi-user-guide
+ - http://www.hpc.cineca.it/content/batch-scheduler-loadleveler-0
 
 <a name="shell"/>
 ## Shell Environment
@@ -43,7 +44,8 @@ llsubmit feelpp_qs_laplacian.ll
 
 The standard output and error files have prefix the name of the application, then the jobib then `out` and `err` respectively.
 
-more details : http://www.lrz.de/services/compute/supermuc/loadleveler/
+more details :
+ - http://www.hpc.cineca.it/content/batch-scheduler-loadleveler-0
 
 <a name="budget"/>
 
@@ -55,8 +57,3 @@ Especially, $HOME and $WORK don't use the same filesystem.
 $HOME uses a NFS filesystem, which is very low and not adapted to manipulate a large number of files in a parallel context. $WORK uses a GPFS filesystem which is much more efficient.
 
 We would advise you to check that the results file (and all the files needed at run time) are stored into $WORK directory, instead of $HOME (even this should be done automatically, during the loading of Feel++ environment).
-
-## CPU time budget and file system quotas
-```
-budget_and_quota
-```
