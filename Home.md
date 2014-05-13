@@ -2,7 +2,7 @@
 
 ## Feel++
 
- * [Feel++ Online Documentation](http://feelpp.github.io/feelpp/index.html)
+ * [Feel++ Online Documentation](http://http://www.feelpp.org/docs/)
  * [Coding Style](wiki/FeelppCodingStyles)
  * [Documenting the Code](wiki/Documenting-the-Code)
  * [Mesh adaptation](wiki/FeelppMeshAdaptation)
