@@ -1,3 +1,19 @@
+### Connection 
+
+To connect to froggy you first need on account on [Perseus](https://perseus.ujf-grenoble.fr).
+Then you just have to follow the procedure described in [CIMENT documentation](https://ciment.ujf-grenoble.fr/wiki/index.php/Accessing_to_clusters).
+
+Then you can add the follwing lines in your .ssh/config file
+```
+Host *.ciment
+  User yourLoginName
+  ProxyCommand ssh yourLoginName@access-rr-ciment.imag.fr "nc -w 60 `basename %h .ciment` %p"
+Host froggy
+   Hostname froggy.ciment
+```
+
+Now you can simply use `ssh -Y froggy` to connect to froggy
+
 ## Environment to use (save it in ~/.bashrc) :
 ```
 # Source global definitions                                                                                                                                                                                                        
