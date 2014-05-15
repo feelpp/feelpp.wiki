@@ -14,7 +14,7 @@ Host froggy
 
 Now you can simply use `ssh -Y froggy` to connect to froggy
 
-## Environment to use (save it in ~/.bashrc) :
+## Environment to use (save it in ~/.bashrc) [[DEPRECATED]] :
 ```
 # Source global definitions                                                                                                                                                                                                        
 if [ -f /etc/bashrc ]; then
