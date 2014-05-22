@@ -21,7 +21,6 @@ if [ -f /etc/bashrc ]; then
         . /etc/bashrc
 fi
 
-
 source /applis/site/env.bash
 module load bullxde
 
@@ -55,7 +54,6 @@ export SLEPC_DIR=$packagesInstallBaseDir/slepc/$slepcFullName
 export boostVersion=1_54_0
 export boostName=boost-$boostVersion
 export boostFullName=$boostName$compilerVersion$mpiBuildType
-
 export BOOST_DIR=$packagesInstallBaseDir/boost/$boostFullName
 export BOOSTROOT=$BOOST_DIR
 
