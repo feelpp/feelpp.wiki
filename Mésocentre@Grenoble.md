@@ -73,7 +73,7 @@ export LD_LIBRARY_PATH=$GMSH_DIR/lib:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=$VTK_DIR/lib:$LD_LIBRARY_PATH
 
 #  this tells google-glog and feel++ to store the logfile in $WORK/feelpp.logs                                                                                                                                                                
-export FEELPP_SCRATCHDIR=$SCRATCH_DIR/chabannes/feelpp.logs
+export FEELPP_SCRATCHDIR=$SCRATCH_DIR/mylogin/feelpp.logs
 ```
 
 
