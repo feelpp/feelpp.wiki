@@ -14,6 +14,71 @@ Host froggy
 
 Now you can simply use `ssh -Y froggy` to connect to froggy
 
+## Environment to use (save it in ~/.bashrc)
+```
+# Source global definitions                                                                                                                                                                                                                   
+if [ -f /etc/bashrc ]; then
+        . /etc/bashrc
+fi
+
+
+source /applis/site/env.bash
+module load bullxde
+
+module load gcc/4.8.2_gcc-4.4.6
+export LD_LIBRARY_PATH=/applis/site/stow/gcc_4.4.6/gcc_4.8.2/lib64:$LD_LIBRARY_PATH
+
+module load autoconf/2.69_gcc-4.4.6
+module load cloog/0.18.1_gcc-4.4.6
+module load cmake/2.8.11.2_gcc-4.4.6
+module load eigen/3.2.0_gcc-4.4.6
+module load openmpi/1.6.4_gcc-4.4.6
+module load bison/2.7.1_gcc-4.4.6
+module load flex/2.5.37_gcc-4.4.6
+module load intel-mkl/14.0.2
+
+export compilerVersion=_gcc4.8.2
+export mpiBuildType=-openmpi
+
+export packagesBuildBaseDir=/home/chabannes/packages.build
+export packagesInstallBaseDir=/home/chabannes/packages.install
+
+export petscVersion=3.4.4
+export petscName=petsc-3.4.4
+export slepcVersion=3.4.4
+export slepcName=slepc-3.4.4
+export petscFullName=$petscName$compilerVersion-mkl$mpiBuildType
+export slepcFullName=$slepcName$compilerVersion$mpiBuildType
+export PETSC_DIR=$packagesInstallBaseDir/petsc/$petscFullName
+export SLEPC_DIR=$packagesInstallBaseDir/slepc/$slepcFullName
+
+export boostVersion=1_54_0
+export boostName=boost-$boostVersion
+export boostFullName=$boostName$compilerVersion$mpiBuildType
+
+export BOOST_DIR=$packagesInstallBaseDir/boost/$boostFullName
+export BOOSTROOT=$BOOST_DIR
+
+export gmshVersion=2.8.4
+export gmshName=gmsh-$gmshVersion
+export gmshFullName=$gmshName$compilerVersion
+export GMSH_DIR=$packagesInstallBaseDir/gmsh/$gmshFullName
+
+export vtkVersion=6.1.0
+export vtkName=VTK-$vtkVersion
+export vtkFullName=$vtkName$compilerVersion
+export VTK_DIR=$packagesInstallBaseDir/vtk/$vtkFullName
+
+export PATH=$GMSH_DIR/bin:$PATH
+export LD_LIBRARY_PATH=$BOOSTROOT/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=$GMSH_DIR/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=$VTK_DIR/lib:$LD_LIBRARY_PATH
+
+#  this tells google-glog and feel++ to store the logfile in $WORK/feelpp.logs                                                                                                                                                                
+export FEELPP_SCRATCHDIR=$SCRATCH_DIR/chabannes/feelpp.logs
+```
+
+
 ## Environment to use (save it in ~/.bashrc) [[DEPRECATED]] :
 ```
 # Source global definitions                                                                                                                                                                                                        
