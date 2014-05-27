@@ -160,6 +160,24 @@ cmake -DCMAKE_BUILD_TYPE=Release -DFEELPP_RESET_ENV_LIBRARY_PATH=OFF /home/.../f
 ```
 oarsub -S ./shell_script.sh
 ```
+## Example of a shell_script.sh [NEW]
+```
+#!/bin/bash                                                                                                                                                                                                                                   
+#OAR -l /nodes=8,walltime=24:00:00                                                                                                                                                                                                             
+#OAR -p memcore >= 8                                                                                                                                                                                                                          
+
+###OAR -t devel                                                                                                                                                                                                                               
+#OAR --project hpcfeelpp                                                                                                                                                                                                                      
+
+#OAR --stdout feelpp.out                                                                                                                                                                                                          
+#OAR --stderr feelpp.err                                                                                                                                                                                                          
+set -e
+. /applis/site/env.bash
+
+ mpirun -np `cat $OAR_FILE_NODES|wc -l` -x LD_LIBRARY_PATH  --prefix $openmpi_DIR --machinefile $OAR_NODE_FILE  -mca orte_rsh_agent "oarsh" \
+   myexecutable --config-file=mycfg
+```
+
 ## Example of a shell_script.sh
 ```
 #!/bin/bash
