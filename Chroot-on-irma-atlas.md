@@ -225,4 +225,6 @@ There are many shortcuts you can use. Some of them are sumed up here:
 - `<ctrl+a>` `<X>` Close the current region
 - `<ctrl+a>` `<d>` Detach from the current screen session
 
+If you want to make you screen more user-friendly, you can customize it so that the bottom status line displays all the terminals opened in screen and the currently opened one. There are some configuration examples in the following link: [.screenrc examples](https://bbs.archlinux.org/viewtopic.php?id=55618)
+
 See [Manual](http://www.gnu.org/software/screen/manual/screen.html) for other features.
