@@ -22,7 +22,7 @@ HOSTNAME=$1
 shift
 ssh $HOSTNAME schroot -c <chroot> $*
 ```
-Where `<chroot>` is the chroot environment in which you want to execute the application.
+Where `<chroot>` is the chroot environment in which you want to execute the application.   
 You then have to make the script executable (`chmod u+x ~/.allinea/remote-exec`) for the local client to recognize it.
 
 ## In a nutshell
