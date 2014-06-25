@@ -43,3 +43,4 @@
  * [Handle multiple Feel++ installation](wiki/Multiple-Install)
  * [Installing clang 3.3 from scratch](wiki/Installing-clang-3.3-from-scratch)
  * [Installing Salome with MeshGems plugins](https://github.com/feelpp/salome)
+ * [Example for debugging MPI IO functions (and other C function) with LD_PRELOAD](https://github.com/aancel/LD_PRELOAD)
