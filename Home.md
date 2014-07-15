@@ -24,7 +24,6 @@
 ## Atlas
 
  * [Presentation of irma-atlas & chroot](wiki/Chroot-on-irma-atlas)
- * [Licensed software on irma-atlas](wiki/Licensed-software-on-irma-atlas-(DDT-MAP-&-EnSight))
  * [DDT/MAP](wiki/ddt-map)
  * [Ensight](wiki/ensight)
  * [MeshGems](wiki/meshgems)
