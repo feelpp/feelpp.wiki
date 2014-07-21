@@ -5,7 +5,7 @@ Use the bare method described in the [PRACE supercomputer tutorial](https://gith
 ## Base modules for compiling Feel++
 
 A basic working configuration for modules to put in your the rc file of your shell on Curie@TGCC:   
-(Might need some update if the page become old)
+(Might need some update if the page becomes old)
 
 ```
 module load automake/1.14
