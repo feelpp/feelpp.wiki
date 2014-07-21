@@ -36,6 +36,7 @@
  * [Mesocentre @ Grenoble](wiki/Mésocentre@Grenoble)
  * [TIER-0 @ Supermuc](wiki/Tier-0@Supermuc)
  * [TIER-0 @ Fermi](wiki/Tier-0@Fermi)
+ * [Curie @ TGCC](wiki/Curie@TGCC)
 
 ### Miscellaneous
  * [Install gmsh from source](wiki/gmsh)
