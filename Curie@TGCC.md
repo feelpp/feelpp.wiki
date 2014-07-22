@@ -4,9 +4,23 @@ Use the bare method described in the [PRACE supercomputer tutorial](https://gith
 
 ## Base modules for compiling Feel++
 
-A basic working configuration for modules to put in your the rc file of your shell on Curie@TGCC:   
-(Might need some update if the page becomes old)
+On Curie, you can configure the modules to load when you login by editing the following file: `~/.module/default`. It contains the modules that will be loaded by default on login, and also avoid you to put `module load` commands in the rc file of your shell (which can cause strange behaviours when using scp notably).
 
+The basic configuration of the `~/.module/default` file is (as of 22/07/14):   
+```
+module use /opt/Modules/default/modulefiles/applications
+module use /opt/Modules/default/modulefiles/environment
+module use /opt/Modules/default/modulefiles/tools
+module use /opt/Modules/default/modulefiles/graphics
+module use /opt/Modules/default/modulefiles/parallel
+module use /opt/Modules/default/modulefiles/libraries
+module use /opt/Modules/default/modulefiles/compilers
+module load ccc
+module load dfldatadir
+module load intel
+module load bullxmpi
+```   
+You will need to add the following modules to compile Feel++:
 ```
 module load automake/1.14
 module load autoconf/2.69
