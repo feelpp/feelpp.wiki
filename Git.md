@@ -1,107 +1,128 @@
-# Comment récupérer un dépôt GIT sans `git clone`
+## How to access a git repository without ssh or http(s) access
 
-On appelle A le serveur d'accès ou la machine local et B le serveur de calcul.
+This tutorial will guide you through the steps of cloning a git repository, when there is a firewall restraining access to internet, notably the case on supercomputers. In this case, you won't be able to clone a git repository through https or ssh.
 
-## Tunnel SSH
+Let A, a computer that has access to B and the internet, and B be the firewalled server, where you want to clone your repository.
 
-Sur A (avec xxx entre 10 000 et 65 535):
+### Git Bare
+
+When a computer cannot access the internet (and thus not be able to use git clone), you can use a bare repository. 
+When you use git, traditionally you would do a `git clone`, that will create a local copy of a repository. This local copy consists in a .git directory (file versions, ...) and a checkout of the default branch. A bare repository is a repository that only contains the .git directory.
+
+First ensure that git is available on B. Typically, if it is a cluster frontal server, you can load modules, e.g `module load git`. You can add this to your default module configuration, be wary though as if you add this module load to your `$HOME/.bashrc`, you might end up with strange behaviours, notably with scp.
+
+#### Initialization
+
+First, create and initialize the bare repository on B:
 ```
-ssh -R xxx:github.com:9418 <Your Login>@supermuc.lrz.de
-```
-Sur B:
-```
-git clone git://localhost:xxx/git/git
+cd; mkdir git; cd git
+git --bare init feelpp-bare
 ```
 
-## SSHFS
-
-On monte en sshfs le $HOME de B sur A.
-
-Sur A:
-```
-sshfs -o workaround=rename <Your Login>@supermuc.lrz.de: <Mount Point>
-cd <Mount Point>; git clone ...
-```
-Maintenant, sur B, on trouve dans le $HOME le clone désiré.
-
-On peut donc modifier le code depuis B et faire des push/pull depuis A.
-
-L'idée finale est de faire le clone via un tunnel ssh puis les push/pull en NFS.
-
-## Git Bare
-
-Si un serveur de calcul ne permet pas la récupération d'un répertoire git (avec git clone),
-une solution consiste à créer un répertoire intermédiaire dit bare.
-
-Assurez-vous que git soit disponible sur B. Pour Supermuc, rajoutez `module load git` dans le `$HOME/.bashrc`
-
-### Initialisation
-
-On commence par créer le répertoire bare sur B :
-```
-mkdir github-bare; cd github-bare
-git --bare init feelpp
-```
-sur la machine A, on récupère le répertoire git standard et on ajoute le répertoire bare de la machine B comme remote en lui donnant un nom (ex myname) :
+On A, we first get a clone of feel++:
 ```html
+cd; mkdir git; cd git
 git clone https://github.com/feelpp/feelpp.git
 cd feelpp
-git remote add <myname> ssh://<login>@<addresseDeB>/home/.../github-bare/feelpp
 ```
-Si un port (ex 32023)  est nécessaire pour l'accès à la machine B, on a alors :
+Then we add B as a remote repository for A (this will allow us to push/pull data from/to it). Let's name it fwserver:
 ```html
-git remote add <myname> ssh://<login>@<addresseDeB>:32023/home/.../github-bare/feelpp
+git remote add fwserver ssh://<login>@<B>/home/.../git/feelpp-bare
 ```
-Toujours sur A, on met à jour le répertoire bare de la machine B (par exemple pour la branche develop) :
+If a port (e.g 32023) needs to be specified for remote access, you can use the following command:
+```html
+git remote add fwserver ssh://<login>@<B>:32023/home/.../git/feelpp-bare
 ```
-git push <myname> develop
+
+From A, you can then push a branch on B using the remote host that ou just created (e.g the develop branch):
 ```
+git push fwserver develop
+```
+
+<!-- Should not be necessary
 Ensuite sur B, on met la branche develop comme HEAD :
 ```
 cd github-bare/feelpp/
 git symbolic-ref HEAD refs/heads/develop
 ```
-Puis, on peut finalement récupérer le répertoire git standard avec :
+-->
+
+Then, on B, you can pull the branch from the bare repository with:
 ```
-cd; mkdir github; cd github
-git clone /home/.../github-bare/feelpp/
+cd; cd git
+git clone /home/.../git/feelpp-bare
 ```
-### Faire un pull sur la machine B
-sur A :
+
+#### Update the files on B (Pull on machine B)
+On A: first, update the files, then push the changes to B bare repository :
 ```
 git pull
-git push <myname> develop
+git push fwserver develop
 ```
-sur B :
+On B, checkout the changes from the bare repository:
 ```
-cd github/feelpp
+cd; cd git/feelpp
 git pull
 ```
 
-### Faire un push sur la machine B :
-sur B :
+#### Push changes from B:
+On B, first commit your changes and push them to the bare repository (still on B) :
 ```
 git commit ....
 git push
 ```
-sur A :
+On A, Get the changes from B bare repository on A:
 ```
-git pull <myname> develop
+git pull fwserver develop
+```
+On A: push the changes to the origin:
+```
 git push origin develop
 ```
 
-### Récupérer une autre branche que develop sur la machine B :
-Mettons que l'on souhaite récupérer la branche MaBranche. Il faut toujours commencer par récupérer la branche develop. Attention il faut bien avoir fait sur la machine B :
+#### Get a new branch on B:
+Let's say that you want to pull the branch named mybranch on B.
+<!-- Is not necessary normally
+Il faut toujours commencer par récupérer la branche develop. 
+Attention il faut bien avoir fait sur la machine B :
 ```
 git symbolic-ref HEAD refs/heads/develop
 ```
 Une fois qu'on a récupéré la branche develop alors sur la machine A on envoie la branche MaBranche via
+-->
+On A, you push the branch on the bare repository of B:
 ```
-git push <myname> MaBranche
+git push fwserver mybranch
 ```
-Puis on la récupère sur B :
+On B, you pull the changes from the bare repository, then checkout the new branch:
 ```
-cd github/feelpp
+cd; cd git/feelpp
 git pull
-git checkout MaBranche
+git checkout mybranch
 ```
+
+### SSH Tunnel
+
+This solution uses an ssh tunnel to create an access to github and be able to clone the repository.
+On A, with xxx, a port number not already in use (the range [10 000, 65 535] should be safe):
+```
+ssh -R xxx:github.com:9418 <your Login>@B
+```
+On B:
+```
+git clone git://localhost:xxx/git/git
+```
+
+### SSHFS
+
+Here we mount the $HOME directory of B on A using sshfs.
+
+On A:
+```
+sshfs -o workaround=rename <your Login>@B: <Mount Point>
+cd <Mount Point>; git clone ...
+```
+
+Now, on B, we find in the $HOME directory the clone of the repository.   
+You can thus modify the code from B and use push/pull from A.   
+The main idea here is to clone via the ssh tunnel and do the push/pull with SSHFS.
