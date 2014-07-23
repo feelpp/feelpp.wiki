@@ -29,7 +29,7 @@
  * [MeshGems](wiki/meshgems)
 
 ## Git
- * [Git on PRACE SuperComputer](wiki/Git)
+ * [Git on firewalled servers (e.g SuperComputer)](wiki/Git)
 
 ### Feel++ on Tier-{0,1,2} infrastructures
  * [Mesocentre @ Strasbourg](wiki/MésoCentre@Strasbourg)
