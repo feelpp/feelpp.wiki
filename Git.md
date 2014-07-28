@@ -39,13 +39,11 @@ From A, you can then push a branch on B using the remote host that ou just creat
 (A) git push fwserver develop
 ```
 
-<!-- Should not be necessary
-Ensuite sur B, on met la branche develop comme HEAD :
+On B, we mark the develop branch as HEAD:
 ```
-cd github-bare/feelpp/
-git symbolic-ref HEAD refs/heads/develop
+cd; cd git/feelpp-bare/
+(B) git symbolic-ref HEAD refs/heads/develop
 ```
--->
 
 Then, on B, you can pull the branch from the bare repository with:
 ```
@@ -82,15 +80,13 @@ On A: push the changes to the origin:
 
 #### Get a new branch on B:
 Let's say that you want to pull the branch named mybranch on B.
-<!-- Is not necessary normally
-Il faut toujours commencer par récupérer la branche develop. 
-Attention il faut bien avoir fait sur la machine B :
+
+First, we start by always getting the develop branch. 
+Be wary that you must have done the following command on B :
 ```
 git symbolic-ref HEAD refs/heads/develop
 ```
-Une fois qu'on a récupéré la branche develop alors sur la machine A on envoie la branche MaBranche via
--->
-On A, you push the branch on the bare repository of B:
+Once you have got the develop branch, then on A, you push the branch on the bare repository of B:
 ```
 (A) git push fwserver mybranch
 ```
