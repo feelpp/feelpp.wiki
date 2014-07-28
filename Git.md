@@ -41,7 +41,7 @@ From A, you can then push a branch on B using the remote host that ou just creat
 
 On B, we mark the develop branch as HEAD:
 ```
-cd; cd git/feelpp-bare/
+(B) cd; cd git/feelpp-bare/
 (B) git symbolic-ref HEAD refs/heads/develop
 ```
 
