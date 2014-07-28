@@ -15,8 +15,8 @@ First ensure that git is available on B. Typically, if it is a cluster frontal s
 
 First, create and initialize the bare repository on B:
 ```
-(B) cd; mkdir git; cd git
-(B) git --bare init feelpp-bare
+(B) cd; mkdir -p git/feelpp-bare; cd git/feelpp-bare
+(B) git --bare init
 ```
 
 On A, we first get a clone of Feel++:
