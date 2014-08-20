@@ -8,6 +8,7 @@
  * [Mesh adaptation](wiki/FeelppMeshAdaptation)
  * [Feel++ on MacOSX using Homebrew](wiki/Homebrew)
  * [OneFeel: Interfacing Feel++ with Gmsh](wiki/OneFeel)
+ * [MKK support in Feel++](wiki/FeelppMKLSupport)
 
 ### PETSc
 
