@@ -12,7 +12,7 @@ xcode-select --install
 Then just execute the following commands 
 
 ```
-ruby -e "$(curl -fsSL https://raw.github.com/feelpp/homebrew/go)"
+ruby -e "$(curl -fsSL https://raw.github.com/feelpp/homebrew/go/install)"
 brew install open-mpi --c++11
 brew install boost --without-python --without-single --without-static --with-mpi --c++11
 brew tap feelpp/science && brew install ann && brew install gmsh && brew install petsc && brew install hdf5
