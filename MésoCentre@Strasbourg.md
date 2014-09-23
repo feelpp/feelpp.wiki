@@ -111,3 +111,19 @@ You can either
      ```vglrun xterm -ls -sb```
       To let the process launched by xterm working on a gpu.
     5. launch ```paraview``` & enjoy.
+
+## ADMIN ONLY - Install new versions of software
+
+New software are installed in /usr/local/feelpp (let's call it FEELPP_IDIR). You need to be in the "math" group to have access to this directory.
+
+<!--
+### Clang
+
+Clang is built in the `$FEELPP_IDIR/_clang` directory and installed in the `$FEELPP_IDIR/clang-X.Y` directory, where X.Y is the current version.
+
+Follow the [getting started](http://clang.llvm.org/get_started.html) tutorial from clang to build the directory structure to build clang.
+You should rather use the official latest release of [clang](http://llvm.org/releases/) than the svn version.
+
+Once you reach the `../llvm/configure`step, use the following command instead:
+``` ```
+-->
