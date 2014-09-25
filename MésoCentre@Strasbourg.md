@@ -116,14 +116,21 @@ You can either
 
 New software are installed in /usr/local/feelpp (let's call it FEELPP_IDIR). You need to be in the "math" group to have access to this directory.
 
-<!--
-### Clang
+### Clang >= 3.5
 
-Clang is built in the `$FEELPP_IDIR/_clang` directory and installed in the `$FEELPP_IDIR/clang-X.Y` directory, where X.Y is the current version.
+Clang is built in the `$FEELPP_IDIR/_clang` directory and installed in the `$FEELPP_IDIR/clang-X.Y` directory, where X.Y is the current version and FEELPP_IDIR is the installation directory of applications/libraries built for feelpp (i.e. /usr/local/feelpp).
 
 Follow the [getting started](http://clang.llvm.org/get_started.html) tutorial from clang to build the directory structure to build clang.
-You should rather use the official latest release of [clang](http://llvm.org/releases/) than the svn version.
+You can use the TAG for the clang version you want or use the official latest release of [clang](http://llvm.org/releases/) than the svn version.
 
-Once you reach the `../llvm/configure`step, use the following command instead:
-``` ```
--->
+You will stop just before the `../llvm/configure` step.
+On hpc-login the default gcc compiler version is 4.4 and clang >= 3.5 requires at least gcc 4.7.
+To take this into account, first load a gcc module for a compiler >= 4.7 (e.g. compilers/gnu47) and then configure llvm with the following:
+``` ../llvm-X.Y.0.src/configure --prefix=/usr/local/feelpp/clang-X.Y --with-gcc-toolchain=$PATH_TO_GCC ``` 
+with PATH_TO_GCC the path where gcc libs, executables and includes are stored.
+Then:
+```
+make -j $NJOBS
+make install
+```  
+And you should be all set for clang. Don't forget to load the module of the gcc version you used before loading the clang module, otherwise it won't be able to find the correct stdlib version.
