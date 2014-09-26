@@ -7,6 +7,17 @@ Other ressources
 
 ## New login machine: hpc-login
 
+## Latest working configuration on hpc-login with develop version of feelpp/config:
+```
+module load compilers/gcc-4.8.1.feelpp
+module load compilers/clang-3.5.feelpp
+module load libs/boost-1.55.feelpp
+module load libs/petsc-3.5.1_ompi182.feelpp
+module load libs/slepc-3.5.1.feelpp
+module load mpi/openmpi-1.8.2.feelpp
+module load science/gmsh-2.8.5.feelpp
+```
+
 ## OpenMPI
 
 ```
