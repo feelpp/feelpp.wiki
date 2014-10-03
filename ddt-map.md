@@ -15,7 +15,8 @@ When you configure the "Remote Installation Directory" you have to put
 ```
 /opt/allinea/tools
 ```
-If your application is located in a chroot, you have to modify the way the local client will connect to irma-atlas, so that your application is launched in the correct chroot environment. To do so, you have to create/modify a file named `~/.allinea/remote-exec` and use the following template file:
+If your application is located in a chroot, you have to modify the way the ***local client*** will connect to irma-atlas, so that your application is launched in the correct chroot environment. 
+To do so, you have to create/modify ***on the client side*** a file named `~/.allinea/remote-exec` and use the following template file:
 ```
 #!/bin/sh
 HOSTNAME=$1
