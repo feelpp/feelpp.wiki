@@ -18,7 +18,7 @@ module load mpi/openmpi-1.8.2.feelpp
 module load science/gmsh-2.8.5.feelpp
 ```
 
-## OpenMPI
+## OpenMPI [[DEPRECATED]]
 
 ```
 module load  mpi/openmpi-1.6.i13
