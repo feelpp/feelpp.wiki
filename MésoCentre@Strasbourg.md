@@ -18,6 +18,7 @@ module load mpi/openmpi-1.8.2.feelpp
 module load science/gmsh-2.8.5.feelpp
 ```
 
+<!--
 ## OpenMPI [[DEPRECATED]]
 
 ```
@@ -64,6 +65,7 @@ export LD_LIBRARY_PATH=$openmpiDir/lib:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=$BOOSTROOT/lib:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=$GMSH_DIR/lib:$LD_LIBRARY_PATH
 ```
+-->
 
 ##  The quick disk is on /workdir (17 To free at this time)
 
