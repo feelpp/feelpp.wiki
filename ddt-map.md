@@ -26,6 +26,10 @@ ssh $HOSTNAME schroot -c <chroot> $*
 Where `<chroot>` is the chroot environment in which you want to execute the application.   
 You then have to make the script executable (`chmod u+x ~/.allinea/remote-exec`) for the local client to recognize it.
 
+***
+
+**Please be patient**: the DDT_NO_TIMEOUT variable has no effect when used via the remote connection.
+***
 ## In a nutshell
 [Checking the availability:](http://irma-atlas:4241/status.html)
 Applications: `/opt/allinea/tools/bin`
