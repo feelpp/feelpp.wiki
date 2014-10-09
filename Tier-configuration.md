@@ -1,0 +1,1 @@
+Configuration tips for Tier-X architectures
