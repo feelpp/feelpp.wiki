@@ -16,8 +16,8 @@
 
 ### GitHub issues
 
-[How to submit issues in GitHub](https://github.com/blog/831-issues-2-0-the-next-generation)
-[Information on GitHub Features](https://github.com/blog/category/ship)
+ * [How to submit issues in GitHub](https://github.com/blog/831-issues-2-0-the-next-generation)
+ * [Information on GitHub Features](https://github.com/blog/category/ship)
 
 
 # Wiki for Feel++ Core Team
@@ -33,6 +33,7 @@
  * [Git on firewalled servers (e.g SuperComputer)](wiki/Git)
 
 ### Feel++ on Tier-{0,1,2} infrastructures
+ * [Configuration tips](wiki/Tier-configuration)
  * [Mesocentre @ Strasbourg](wiki/MésoCentre@Strasbourg)
  * [Mesocentre @ Grenoble](wiki/Mésocentre@Grenoble)
  * [TIER-0 @ Supermuc](wiki/Tier-0@Supermuc)
