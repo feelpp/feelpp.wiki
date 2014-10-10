@@ -26,6 +26,43 @@ Current working profiles on Strasbourg mesecenter:
 - compilers/gnu481.profile
 - compilers/clang35.profile
 
+Sample slurm submission script: (Needs to be filled with user data, when <> is present)
+```
+#!/bin/bash
+## Options needed to specify where to launch the jobs and the authorization (required)
+#SBATCH -p <partition>
+#SBATCH -A <AuthGroup>
+## Number of cores required
+#SBATCH -n <NBC>
+## Time until the job is killed (optional)
+#SBATCH -t 12:00:00
+## Number of cores per node to user (optional)
+#SBATCH --tasks-per-node <NBTPN>
+## Impose a constraint to the type of node we want (optional)
+#SBATCH --constraint <C>
+## Required memory size (optional
+#SBATCH --mem=<MSIZE>
+## Output some data about the processor (optional)
+#SBATCH --cpu_bind=verbose
+## Send a mail at the end of the execution (optional)
+#SBATCH --mail-type=END
+#SBATCH --mail-user=ancel@math.unistra.fr
+
+# Source the config
+cd /usr/local/feelpp/config/etc
+source feelpprc.sh
+cd -
+
+# Load a compiler profile
+module load gnu481.profile
+
+# Finally launch the job
+# mpirun of openmpi is natively interfaced with Slurm
+# No need to precise the number of processors to use
+cd ${HOME}/git/feelpp/build_gcc/doc/manual/tutorial
+mpirun <myapp>
+```
+
 <!--
 Previously working config
 ```
