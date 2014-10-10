@@ -8,6 +8,26 @@ Other ressources
 ## New login machine: hpc-login
 
 ## Latest working configuration on hpc-login with develop version of feelpp/config:
+
+You have to use the configuration provided for the cluster in the feelpp/config repository.
+It is currently cloned in /usr/local/feelpp/config.  
+  
+To be able to use the configuration, you have to add the following commands in your .bashrc file:
+```
+# The cd commands are important, because we rely on the current working directory to find
+# the correct files to source
+cd /usr/local/feelpp/config/etc
+source feelpprc.sh
+cd -
+```
+
+To ensure a working configuration, please use the profiles provided in the config repository.
+Current working profiles on Strasbourg mesecenter:
+- compilers/gnu481.profile
+- compilers/clang35.profile
+
+<!--
+Previously working config
 ```
 module load compilers/gcc-4.8.1.feelpp
 module load compilers/clang-3.5.feelpp
@@ -17,6 +37,7 @@ module load libs/slepc-3.5.1.feelpp
 module load mpi/openmpi-1.8.2.feelpp
 module load science/gmsh-2.8.5.feelpp
 ```
+-->
 
 <!--
 ## OpenMPI [[DEPRECATED]]
