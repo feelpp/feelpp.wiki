@@ -29,9 +29,10 @@ You then have to make the script executable (`chmod u+x ~/.allinea/remote-exec`)
 ***
 
 **Please be patient**: It might take some time to launch the application. You can avoid having a timeout message being displayed by using the environment variables DDT_NO_TIMEOUT/MAP_NO_TIMEOUT.
-They can be set:
-- either through the terminal, by exporting the corresponding variable before launching an allinea app (e.g. `export DDT_NO_TIMEOUT=1`)
-- either through the interface of the remote client. Once you click run in the interface, you can set up environment variables in the dialog box where you select your application and set up the execution parameters. The textbox is located at the bottom of the window and entitled "Environment variables" (e.g. add `DDT_NO_TIMEOUT=1` to this textbox).  
+
+To set such a variable:
+- you may export them (.bashrc, .profile ...) and launching the remote client via the terminal (`open -a ...`)
+- setting it as a system variable (`launchctl` with osX, depends on your system version).
  
 ***
 
