@@ -21,15 +21,20 @@ To do so, you have to create/modify ***on the client side*** a file named `~/.al
 #!/bin/sh
 HOSTNAME=$1
 shift
-ssh $HOSTNAME schroot -c <chroot> $*
+ssh $HOSTNAME schroot -c <chroot> -- $*
 ```
 Where `<chroot>` is the chroot environment in which you want to execute the application.   
 You then have to make the script executable (`chmod u+x ~/.allinea/remote-exec`) for the local client to recognize it.
 
 ***
 
-**Please be patient**: the DDT_NO_TIMEOUT variable has no effect when used via the remote connection.
+**Please be patient**: It might take some time to launch the application. You can avoid having a timeout message being displayed by using the environment variables DDT_NO_TIMEOUT/MAP_NO_TIMEOUT.
+They can be set:
+- either through the terminal, by exporting the corresponding variable before launching an allinea app (e.g. `export DDT_NO_TIMEOUT=1`)
+- either through the interface of the remote client. Once you click run in the interface, you can set up environment variables in the dialog box where you select your application and set up the execution parameters. The textbox is located at the bottom of the window and entitled "Environment variables" (e.g. add `DDT_NO_TIMEOUT=1` to this textbox).  
+ 
 ***
+
 ## In a nutshell
 [Checking the availability:](http://irma-atlas:4241/status.html)
 Applications: `/opt/allinea/tools/bin`
