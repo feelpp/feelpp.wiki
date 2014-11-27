@@ -6,6 +6,7 @@
  * [Coding Style](wiki/FeelppCodingStyles)
  * [Documenting the Code](wiki/Documenting-the-Code)
  * [Mesh adaptation](wiki/FeelppMeshAdaptation)
+ * [In Situ Visualization](wiki/In-Situ-Visualization)
  * [Feel++ on MacOSX using Homebrew](wiki/Homebrew)
  * [OneFeel: Interfacing Feel++ with Gmsh](wiki/OneFeel)
  * [Intel/MKL support in Feel++](wiki/FeelppMKLSupport)
