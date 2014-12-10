@@ -65,3 +65,32 @@ Then, launch and prepare Paraview on your local computer:
 
 #### Step 3
 Finally, launch the simulation using the parameters explained in the previous item.
+
+#### Example: Strasbourg Mesocenter
+
+##### Step 0
+First connect to hpc-login with port forwarding:    
+```
+ssh -L 11111:localhost:11111 hpc-login
+```   
+
+##### Step 1
+Load the ParaView module to make pvserver available:   
+`module load tools/ParaView-4.2.0.feelpp`   
+Launch `pvserver` on hpc-login. 
+
+##### Step 2
+Then, launch and prepare Paraview on your local computer:
+* Launch Paraview;
+* Connect to the remote `pvserver` using the following address `cs://localhost:11111`;
+* Enable Catalyst: Catalyst -> Connect;
+* Pause the simulation before launching it (Catalyst -> Pause Simulation). It is STRONGLY recommended as explained before.
+
+##### Step 3
+Finally, launch the simulation using the following arguments:
+```
+--exporter.format vtk
+--exporter.vtk.insitu.enable 1
+--exporter.vtk.insitu.pyscript <path_to_feelpp_source>/tools/scripts/ParaView/insitu.base.py
+--exporter.vtk.insitu.hostname hpc-login-nodeside
+```
