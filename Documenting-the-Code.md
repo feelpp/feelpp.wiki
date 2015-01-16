@@ -307,14 +307,14 @@ There we present the Feel++ code using the following command :
 \endverbatim
 Where example.cpp contains following line :
 
-~~~~~~~~~~
+\verbatim
 /// [marker1]
 int main(){
   int example = 0;
   return example;
 }
 /// [marker1]
-~~~~~~~~~~
+\endverbatim
 
 which results in
 \snippet example.cpp marker1
