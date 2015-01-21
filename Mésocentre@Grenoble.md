@@ -114,10 +114,6 @@ export LD_LIBRARY_PATH=/home/trophime/packages/openturns/lib:$LD_LIBRARY_PATH
 export PATH=/home/trophime/packages/openturns/bin:$HOME/packages/bison/bin:$PATH
 ```
 
-## Run cmake with Feel++
-```
-cmake -DCMAKE_BUILD_TYPE=Release -DFEELPP_RESET_ENV_LIBRARY_PATH=OFF /home/.../feelpp
-```
 
 ## Submit a "passive" job to OAR
 ```
