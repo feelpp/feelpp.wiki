@@ -123,7 +123,7 @@ cmake -DCMAKE_BUILD_TYPE=Release -DFEELPP_RESET_ENV_LIBRARY_PATH=OFF /home/.../f
 ```
 oarsub -S ./shell_script.sh
 ```
-## Example of a shell_script.sh [NEW]
+## Example of a shell_script.sh
 ```
 #!/bin/bash                                                                                                                                                                                                                                   
 #OAR -l /nodes=8,walltime=24:00:00                                                                                                                                                                                                             
@@ -141,7 +141,7 @@ set -e
    myexecutable --config-file=mycfg
 ```
 
-## Example of a shell_script.sh
+## Example of a shell_script.sh [Deprecated]
 ```
 #!/bin/bash
 #OAR -n jobname
