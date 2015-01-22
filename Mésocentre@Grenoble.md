@@ -121,9 +121,10 @@ oarsub -S ./shell_script.sh
 ```
 ## Example of a shell_script.sh
 ```
-#!/bin/bash                                                                                                                                                                                                                                   
-#OAR -l /nodes=8,walltime=24:00:00                                                                                                                                                                                                             
-#OAR -p memcore >= 8                                                                                                                                                                                                                          
+#!/bin/bash
+### 2->32,4->64,8->128,16->256,32->512
+#OAR -l /nodes=4/core=16,walltime=0:29:00                                                                                                                                                                                                                                   
+###OAR -p memcore >= 8                                                                                                                                                                                                                          
 
 ###OAR -t devel                                                                                                                                                                                                                               
 #OAR --project hpcfeelpp                                                                                                                                                                                                                      
