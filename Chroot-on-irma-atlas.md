@@ -46,6 +46,9 @@ That is we have mounted some directories inside the chroot: it could be very con
 
 For the moment, you have three different chroot: debian stable(_amd64)/testing(_amd64)/unstable(_amd64).
 
+Please take note:
+***The one who compile something inside a chroot has no reason to be able to make it run outside.*** 
+That is if you compile something in the chroot `unstable` and day and want one other to make it run, you have to re-enter that chroot.
 # Directories
 
 If you are registered as a NIS user, you have access to your $HOME as on irma-hpc2 (for example) on 
