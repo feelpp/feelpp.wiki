@@ -39,3 +39,28 @@ To set such a variable:
 ## In a nutshell
 [Checking the availability:](http://irma-atlas:4241/status.html)
 Applications: `/opt/allinea/tools/bin`
+
+## ADMIN ONLY - Installation of Allinea Forge 5.0
+
+Allinea Forge 5.0 works the following way:
+- The license server is installed and launched in the base stable debian release;
+- DDT/MAP tools are installed in the unstable chroot and the remote client directly connects to it.
+
+### Current problems with this configuration
+
+#### Licenceserver
+
+The latest version 5.0-40810 can be downloaded [here](http://www.allinea.com/products/downloads/download-allinea-ddt-and-allinea-map).
+
+The page suggest to use the Ubuntu package for Debian distribution. On Debian Wheezy, the glibc package is too old to run the licenceserver app and ends up with the following errors:   
+```
+./licenceserver: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.15' not found (required by ./licenceserver)
+./licenceserver: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.14' not found (required by ./licenceserver)
+./licenceserver: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.14' not found (required by /opt/allinea/licenceserver/bin/../lib/libddt-util.so.1)
+./licenceserver: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.15' not found (required by /opt/allinea/licenceserver/bin/../lib/libQtNetwork.so.4)
+./licenceserver: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.14' not found (required by /opt/allinea/licenceserver/bin/../lib/libQtNetwork.so.4)
+./licenceserver: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.15' not found (required by /opt/allinea/licenceserver/bin/../lib/libQtCore.so.4)
+./licenceserver: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.14' not found (required by /opt/allinea/licenceserver/bin/../lib/libQtCore.so.4)
+```
+
+Instead of the Debian package, use the redhat package, as it is built with an older version of glibc.
