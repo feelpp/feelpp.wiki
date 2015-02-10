@@ -10,7 +10,7 @@ You can check the server occupancy on the [following web page](http://irma-atlas
 The application executables are all located in `/opt/allinea/tools/bin`, and some examples and documentation are respectively located in: `/opt/allinea/tools/examples` and `/opt/allinea/tools/doc`.
 
 ## Remote connection
-If you want to use DDT or MAP remotely, you first have [to install](http://www.allinea.com/products/downloads) the application on your local computer. If the application you want to debug/profile is located in the main system (i.e. not chroots), no additional setup is required.
+If you want to use DDT or MAP remotely, you first have to install the [remote client application](http://www.allinea.com/products/downloads) on your local computer (links are located at the bottom of the page). If the application you want to debug/profile is located in the main system (i.e. not chroots), no additional setup is required.
 When you configure the "Remote Installation Directory" you have to put
 ```
 /opt/allinea/tools
@@ -35,6 +35,26 @@ To set such a variable:
 - setting it as a system variable (`launchctl` with osX, depends on your system version).
  
 ***
+
+## Note: Update from version 4.x to version 5.x
+
+Allinea tools has been renamed Allinea forge, thus there are some changes.
+The applications are no longer located in:   
+```
+/opt/allinea/tools
+```
+But in:   
+```
+/opt/allinea/forge
+```
+
+In the event that you are not able to connect to the server from the client, you have to modify the configuration. To do so, follow those steps:
+- Launch Allinea forge client ;
+- Click on the dropdown list below `Remote Launch` and click configure ;
+- Edit the entry for the connection to atlas, normally named `login@irma-atlas` ;
+- Change the remote installation directory from `/opt/allinea/tools` to `/opt/allinea/forge` ;
+- (Optional) Check that the connection is working by clicking `Test Remote Launch`
+- Finally click `Ok` and `Close` to validate the changes.
 
 ## In a nutshell
 [Checking the availability:](http://irma-atlas:4241/status.html)
