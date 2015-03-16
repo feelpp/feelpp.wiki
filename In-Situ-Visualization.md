@@ -3,7 +3,7 @@
 * Paraview >= 4.2, with the development headers, Python, MPI and Catalyst support enabled:
   * `-DPARAVIEW_USE_MPI=ON -DPARAVIEW_ENABLE_PYTHON=ON -DPARAVIEW_ENABLE_CATALYST=ON -DPARAVIEW_INSTALL_DEVELOPMENT_FILES=ON`
 * Feel++, built with the following options: 
-  * `-DFEELPP_ENABLE_VTK_EXPORTER=ON -DFEELPP_ENABLE_VTK_INSITU=ON`
+  * `-DFEELPP_ENABLE_VTK_INSITU=ON`
 * If needed, add the installation directory of ParaView to the CMAKE_PREFIX_PATH environment variable.
 
 ## Usage
