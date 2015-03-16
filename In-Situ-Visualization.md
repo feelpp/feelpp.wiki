@@ -57,7 +57,7 @@ Accepting connection(s): irma-atlas:11111
 #### Step 2
 Then, launch and prepare Paraview on your local computer:
 * Launch Paraview;
-* If you did'nt perform Step 0:
+* If you did not perform Step 0:
   * Connect to the remote `pvserver` using the address provided in pvserver output;
 * If you performed Step 0:
   * Connect to the remote `pvserver` using the following address `cs://localhost:11111` (or any other port you specified instead of 11111). The localhost is required as all you data will be sent through the ssh connection you previously opened;
