@@ -28,29 +28,6 @@ Eventually in ParaView, you can click on the small round icon near the `PVTrivia
 
 ### ParaView running on your local computer and simulation running on a distant computer:
 
-The process is similar to the previous item and uses `pvserver` to serve data on the remote host. This `pvserver` will be automatically launched by ParaView.
-
-#### Step 1
-First, launch and prepare ParaView on your local computer:
-* Launch ParaView;
-* If you haven't already done it, you will need to configure the access to the remote server in ParaView. 
- * To do so, access the Connect ... item in the File menu;
- * Then click `Add Server`;
- * Set a name for your server, the hostname for the server, the port you want to connect to (optionnal) and click `Configure`;
- * Change the `Startup Type` to `Command` and set the command to start the pvserver executable. If the server is remotely located, you need to provide a `ssh login@server /path/pvserver` type command;
-  * Example startup command given for irma-atlas in a schroot:    
-`ssh login@irma-atlas schroot -c unstable /opt/ParaView-4.3.1/bin/pvserver` 
- * Finally click "Save".
-* Connect to your remote server, configured to be automatically launching `pvserver` using the File -> Connect ... menu.
-* Enable Catalyst: Catalyst -> Connect;
-* Pause the simulation before launching it (Catalyst -> Pause Simulation). It is STRONGLY recommended as explained before.
-
-#### Step 2
-Launch the simulation using the parameters explained in the previous item.
-
-### Old procedure
-### ParaView running on your local computer and simulation running on a distant computer:
-
 The process is similar to the previous item and uses `pvserver` to serve data on the remote host.
 
 #### Step 0 -- Required only if the distant computer is firewalled 
@@ -118,3 +95,25 @@ Finally, launch the simulation using the following arguments:
 --exporter.vtk.insitu.pyscript <path_to_feelpp_source>/tools/scripts/ParaView/insitu.base.py
 --exporter.vtk.insitu.hostname hpc-login-nodeside
 ```
+
+### New procedure (without firewall) ParaView running on your local computer and simulation running on a distant computer:
+
+The process is similar to the previous item and uses `pvserver` to serve data on the remote host. This `pvserver` will be automatically launched by ParaView.
+
+#### Step 1
+First, launch and prepare ParaView on your local computer:
+* Launch ParaView;
+* If you haven't already done it, you will need to configure the access to the remote server in ParaView. 
+ * To do so, access the Connect ... item in the File menu;
+ * Then click `Add Server`;
+ * Set a name for your server, the hostname for the server, the port you want to connect to (optionnal) and click `Configure`;
+ * Change the `Startup Type` to `Command` and set the command to start the pvserver executable. If the server is remotely located, you need to provide a `ssh login@server /path/pvserver` type command;
+  * Example startup command given for irma-atlas in a schroot:    
+`ssh login@irma-atlas schroot -c unstable /opt/ParaView-4.3.1/bin/pvserver` 
+ * Finally click "Save".
+* Connect to your remote server, configured to be automatically launching `pvserver` using the File -> Connect ... menu.
+* Enable Catalyst: Catalyst -> Connect;
+* Pause the simulation before launching it (Catalyst -> Pause Simulation). It is STRONGLY recommended as explained before.
+
+#### Step 2
+Launch the simulation using the parameters explained in the previous item.
