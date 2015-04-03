@@ -42,22 +42,22 @@ export mpiBuildType=-openmpi
 export packagesBuildBaseDir=/home/chabannes/packages.build
 export packagesInstallBaseDir=/home/chabannes/packages.install
 
-export petscVersion=3.4.4
-export petscName=petsc-3.4.4
-export slepcVersion=3.4.4
-export slepcName=slepc-3.4.4
+export petscVersion=3.5.3
+export petscName=petsc-3.5.3
+export slepcVersion=3.5.3
+export slepcName=slepc-3.5.3
 export petscFullName=$petscName$compilerVersion-mkl$mpiBuildType
 export slepcFullName=$slepcName$compilerVersion$mpiBuildType
 export PETSC_DIR=$packagesInstallBaseDir/petsc/$petscFullName
 export SLEPC_DIR=$packagesInstallBaseDir/slepc/$slepcFullName
 
-export boostVersion=1_54_0
+export boostVersion=1_57_0
 export boostName=boost-$boostVersion
 export boostFullName=$boostName$compilerVersion$mpiBuildType
 export BOOST_DIR=$packagesInstallBaseDir/boost/$boostFullName
 export BOOSTROOT=$BOOST_DIR
 
-export gmshVersion=2.8.4
+export gmshVersion=2.9.2
 export gmshName=gmsh-$gmshVersion
 export gmshFullName=$gmshName$compilerVersion
 export GMSH_DIR=$packagesInstallBaseDir/gmsh/$gmshFullName
