@@ -51,7 +51,7 @@ export slepcFullName=$slepcName$compilerVersion$mpiBuildType
 export PETSC_DIR=$packagesInstallBaseDir/petsc/$petscFullName
 export SLEPC_DIR=$packagesInstallBaseDir/slepc/$slepcFullName
 
-export boostVersion=1_57_0
+export boostVersion=1_56_0
 export boostName=boost-$boostVersion
 export boostFullName=$boostName$compilerVersion$mpiBuildType
 export BOOST_DIR=$packagesInstallBaseDir/boost/$boostFullName
