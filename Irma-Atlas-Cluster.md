@@ -54,7 +54,7 @@ Here is a basic slurm script to get you started:
 ##SBATCH --cpu_bind=verbose
 # send a mail at the end of the exec
 #SBATCH --mail-type=END
-#SBATCH --mail-user=ancel@math.unistra.fr
+#SBATCH --mail-user=login@server.com
 
 #cd /usr/local/feelpp/config/etc
 #source feelpprc.sh
