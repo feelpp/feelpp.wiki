@@ -2,14 +2,23 @@
 
 ### Node configuration
 
-Irma-atlas:
-* 64 cores on 4 sockets (AMD Opteron 6386 SE 2.8 Ghz),
-* 1/2 To of RAM,
-* 2.4 To of storage on SSD, (directory: /ssd)
-* 70 To for data storage (10'000 rpm HDD), (directory: /data)
-* NFS mount for access to laboratory data, (such as /home)
-* 2 PCI-Express 16x ports et 3 PCI-Express 8x ports.
+The configuration has a frontal node, named irma-atlas, and 4 compute nodes.
 
+Frontal node: irma-atlas:
+* 64 cores on 4 sockets (AMD Opteron 6386 SE 2.8 Ghz),
+* 512 GB of RAM,
+* 2.4 TB of storage on SSD, (directory: /ssd)
+* 70 TB for data storage (10'000 rpm HDD), (directory: /data)
+* NFS mount for access to laboratory data, (such as /home)
+
+Compute nodes (x4):
+* 24 cores on 2 sockers (Intel Xeon E5-2680 v3 2.50GHz) hyperthreaded
+* 256 GB of RAM
+* 1 TB scratch dir (/scratch)
+* NFS mount for access frontal node data: /ssd and /data
+* NFS mount for access to laboratory data, (such as /home)
+
+Everything is interconnected with both 10Gb Ethernet cards and 40Gb Infiniband cards.
 
 ### Switching network configuration
 
@@ -19,7 +28,7 @@ However, if you want to use TCP, please refer to [tcp params](http://icl.cs.utk.
 
 ### Slurm configuration
 
-By default and for each slurm job, a directory named `job.<job_id>` will be created on the `/scratch` directory of each node. You can use it to store additional data. For now, this directory is not deleted at the end of the job.
+By default and for each slurm job, a directory named `job.<job_id>` will be created on the `/scratch` directory of each node. You can use it to store additional data. For now, this directory is not deleted at the end of the job, but you need to plan a copy of those data in the /data directory.
 
 ### Basic slurm script
 
