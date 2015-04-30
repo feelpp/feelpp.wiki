@@ -8,7 +8,7 @@ However, if you want to use TCP, please refer to [tcp params](http://icl.cs.utk.
 
 ### Slurm configuration
 
-By default and for each slurm job, a directory named `job.<job_id>` will be created on the /scratch directory of each node. You can use it to store additional data. For now, this directory is not deleted at the end of the job.
+By default and for each slurm job, a directory named `job.<job_id>` will be created on the `/scratch` directory of each node. You can use it to store additional data. For now, this directory is not deleted at the end of the job.
 
 ### Basic slurm script
 
