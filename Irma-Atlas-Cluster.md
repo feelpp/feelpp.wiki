@@ -6,6 +6,10 @@ By default, openmpi will use the best network available, i.e. Infiniband on the 
 
 However, if you want to use TCP, please refer to [tcp params](http://icl.cs.utk.edu/open-mpi/faq/?category=tcp#tcp-params).
 
+### Slurm configuration
+
+By default and for each slurm job, a directory named `job.<job_id>` will be created on the /scratch directory of each node. You can use it to store additional data. For now, this directory is not deleted at the end of the job.
+
 ### Basic slurm script
 
 ```
