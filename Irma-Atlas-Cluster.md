@@ -9,14 +9,14 @@ Frontal node: irma-atlas:
 * 512 GB of RAM,
 * 2.4 TB of storage on SSD, (directory: /ssd)
 * 70 TB for data storage (10'000 rpm HDD), (directory: /data)
-* NFS mount for access to laboratory data, (such as /home)
+* NFS mount to access laboratory data, (such as /home)
 
 Compute nodes (x4):
 * 24 cores on 2 sockers (Intel Xeon E5-2680 v3 2.50GHz) hyperthreaded
 * 256 GB of RAM
 * 1 TB scratch dir (/scratch)
-* NFS mount for access frontal node data: /ssd and /data
-* NFS mount for access to laboratory data, (such as /home)
+* NFS mount to access frontal node data: /ssd and /data
+* NFS mount to access laboratory data, (such as /home)
 
 Everything is interconnected with both 10Gb Ethernet cards and 40Gb Infiniband cards.
 The workload manager is [slurm](https://computing.llnl.gov/linux/slurm/).
