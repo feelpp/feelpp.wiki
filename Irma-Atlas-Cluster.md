@@ -19,6 +19,7 @@ Compute nodes (x4):
 * NFS mount for access to laboratory data, (such as /home)
 
 Everything is interconnected with both 10Gb Ethernet cards and 40Gb Infiniband cards.
+The workload manager is [slurm](https://computing.llnl.gov/linux/slurm/).
 
 ### Switching network configuration
 
