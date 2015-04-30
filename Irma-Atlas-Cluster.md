@@ -65,11 +65,11 @@ Here is a basic slurm script to get you started:
 # Finally launch the job
 # mpirun of openmpi is natively interfaced with Slurm
 # No need to precise the number of processors to use
-cd /ssd/ancel/feelpp/clang/build/quickstart/laplacian
-mpirun --bind-to-core -x LD_LIBRARY_PATH ./feelpp_qs_laplacian --config-file ./qs_laplacian.cfg --gmsh.hsize 0.001
+cd appdir
+mpirun --bind-to-core -x LD_LIBRARY_PATH ./appname --config-file ./appcfg.cfg
 
-mkdir -p /scratch/ancel/slurm
-cp -r /scratch/job.$SLURM_JOB_ID /scratch/ancel/slurm
+mkdir -p /scratch/login/slurm
+cp -r /scratch/job.$SLURM_JOB_ID /scratch/login/slurm
 ```
 
 See [sbatch](https://computing.llnl.gov/linux/slurm/sbatch.html) for additional commands.
