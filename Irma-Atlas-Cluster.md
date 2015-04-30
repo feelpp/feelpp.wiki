@@ -20,6 +20,7 @@ Compute nodes (x4):
 
 Everything is interconnected with both 10Gb Ethernet cards and 40Gb Infiniband cards.
 The workload manager is [slurm](https://computing.llnl.gov/linux/slurm/).
+Environment variables are handled manually for now (i.e. no `module` command for now).
 
 ### Switching network configuration
 
@@ -56,20 +57,14 @@ Here is a basic slurm script to get you started:
 #SBATCH --mail-type=END
 #SBATCH --mail-user=login@server.com
 
-#cd /usr/local/feelpp/config/etc
-#source feelpprc.sh
-#cd -
-
-#module load gnu481.profile
-
 # Finally launch the job
 # mpirun of openmpi is natively interfaced with Slurm
 # No need to precise the number of processors to use
-cd appdir
-mpirun --bind-to-core -x LD_LIBRARY_PATH ./appname --config-file ./appcfg.cfg
+cd <appdir>
+mpirun --bind-to-core -x LD_LIBRARY_PATH <appname> --config-file <appcfg.cfg>
 
-mkdir -p /scratch/login/slurm
-cp -r /scratch/job.$SLURM_JOB_ID /scratch/login/slurm
+mkdir -p /scratch/<login>/slurm
+cp -r /scratch/job.$SLURM_JOB_ID /scratch/<login>/slurm
 ```
 
 See [sbatch](https://computing.llnl.gov/linux/slurm/sbatch.html) for additional commands.
