@@ -12,6 +12,8 @@ By default and for each slurm job, a directory named `job.<job_id>` will be crea
 
 ### Basic slurm script
 
+Here is a basic slurm script to get you started:
+
 ```
 #!/bin/bash
 #SBATCH -p debug
@@ -48,3 +50,5 @@ mpirun --bind-to-core -x LD_LIBRARY_PATH ./feelpp_qs_laplacian --config-file ./q
 mkdir -p /scratch/ancel/slurm
 cp -r /scratch/job.$SLURM_JOB_ID /scratch/ancel/slurm
 ```
+
+See [sbatch](https://computing.llnl.gov/linux/slurm/sbatch.html) for additional commands.
