@@ -5,3 +5,42 @@
 By default, openmpi will use the best network available, i.e. Infiniband on the cluster (see [OpenMPI tcp](http://icl.cs.utk.edu/open-mpi/faq/?category=tcp#tcp-auto-disable))
 
 However, if you want to use TCP, please refer to [tcp params](http://icl.cs.utk.edu/open-mpi/faq/?category=tcp#tcp-params).
+
+### Basic slurm script
+
+```
+#!/bin/bash
+#SBATCH -p debug
+# number of cores
+#SBATCH -n 96
+# min-max number of nodes
+##SBATCH -N 3-6
+# max time of exec (will be killed afterwards)
+##SBATCH -t 12:00:00
+# number of tasks per node
+##SBATCH --tasks-per-node 1
+# specify execution constraitns
+##SBATCH --constraint \"intel\"
+# min mem size
+##SBATCH --mem=16684
+# display info about cpu binding
+##SBATCH --cpu_bind=verbose
+# send a mail at the end of the exec
+#SBATCH --mail-type=END
+#SBATCH --mail-user=ancel@math.unistra.fr
+
+#cd /usr/local/feelpp/config/etc
+#source feelpprc.sh
+#cd -
+
+#module load gnu481.profile
+
+# Finally launch the job
+# mpirun of openmpi is natively interfaced with Slurm
+# No need to precise the number of processors to use
+cd /ssd/ancel/feelpp/clang/build/quickstart/laplacian
+mpirun --bind-to-core -x LD_LIBRARY_PATH ./feelpp_qs_laplacian --config-file ./qs_laplacian.cfg --gmsh.hsize 0.001
+
+mkdir -p /scratch/ancel/slurm
+cp -r /scratch/job.$SLURM_JOB_ID /scratch/ancel/slurm
+```
