@@ -26,6 +26,7 @@
 
 ## Atlas
 
+ * [Irma Atlas Cluster](wiki/Irma-Atlas-Cluster)
  * [Presentation of irma-atlas & chroot (DEPRECATED)](wiki/Chroot-on-irma-atlas-(DEPRECATED))
  * [DDT/MAP](wiki/ddt-map)
  * [Ensight](wiki/ensight)
