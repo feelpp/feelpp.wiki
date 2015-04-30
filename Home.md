@@ -26,7 +26,7 @@
 
 ## Atlas
 
- * [Presentation of irma-atlas & chroot](wiki/Chroot-on-irma-atlas)
+ * [Presentation of irma-atlas & chroot (DEPRECATED)](wiki/Chroot-on-irma-atlas-(DEPRECATED))
  * [DDT/MAP](wiki/ddt-map)
  * [Ensight](wiki/ensight)
  * [MeshGems](wiki/meshgems)
