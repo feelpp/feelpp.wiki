@@ -12,7 +12,7 @@ Frontal node: irma-atlas:
 * NFS mount to access laboratory data, (such as /home)
 
 Compute nodes (x4):
-* 24 cores on 2 sockers (Intel Xeon E5-2680 v3 2.50GHz) hyperthreaded
+* 24 cores on 2 sockets (Intel Xeon E5-2680 v3 2.50GHz), hyperthreaded
 * 256 GB of RAM
 * 1 TB scratch dir (/scratch)
 * NFS mount to access frontal node data: /ssd and /data
