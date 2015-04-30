@@ -1,5 +1,16 @@
 ## Irma atlas cluster
 
+### Node configuration
+
+Irma-atlas:
+* 64 cores on 4 sockets (AMD Opteron 6386 SE 2.8 Ghz),
+* 1/2 To of RAM,
+* 2.4 To of storage on SSD, (directory: /ssd)
+* 70 To for data storage (10'000 rpm HDD), (directory: /data)
+* NFS mount for access to laboratory data, (such as /home)
+* 2 PCI-Express 16x ports et 3 PCI-Express 8x ports.
+
+
 ### Switching network configuration
 
 By default, openmpi will use the best network available, i.e. Infiniband on the cluster (see [OpenMPI tcp](http://icl.cs.utk.edu/open-mpi/faq/?category=tcp#tcp-auto-disable))
