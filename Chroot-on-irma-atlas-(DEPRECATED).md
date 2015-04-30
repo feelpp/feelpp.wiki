@@ -1,3 +1,5 @@
+This page is now deprecated (See. the new page)
+
 If you have access to irma-atlas and belongs to the local group "chroot", that wiki is for you.
 
 # What is irma-atlas
