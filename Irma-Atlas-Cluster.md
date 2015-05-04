@@ -57,6 +57,10 @@ Here is a basic slurm script to get you started:
 #SBATCH --mail-type=END
 #SBATCH --mail-user=login@server.com
 
+# If you want to have access to Feel++ logs
+# export the FEELPP_SCRATCHDIR variable to an NFS mounted directory
+export FEELPP_SCRATCHDIR=/data/<login>/scratch
+
 # Finally launch the job
 # mpirun of openmpi is natively interfaced with Slurm
 # No need to precise the number of processors to use
