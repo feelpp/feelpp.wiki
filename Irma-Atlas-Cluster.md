@@ -38,6 +38,9 @@ Here is a basic slurm script to get you started:
 
 ```
 #!/bin/bash
+
+# Lines with SBATCH starting with ## are comments and starting with # are actual commands for sbatch
+
 #SBATCH -p debug
 # number of cores
 #SBATCH -n 96
