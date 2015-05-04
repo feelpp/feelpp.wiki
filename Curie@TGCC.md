@@ -26,7 +26,7 @@ module load automake/1.14
 module load autoconf/2.69
 module load cmake/2.8.9
 module load boost/1.55_gnu
-module load petsc/3.5.1
-module load gmsh/2.8.4
+module load petsc/3.5.2
+module load gmsh/2.8.5
 module load vtk/6.1.0
 ```
