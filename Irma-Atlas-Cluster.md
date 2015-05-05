@@ -70,8 +70,8 @@ export FEELPP_SCRATCHDIR=/data/<login>/scratch
 cd <appdir>
 mpirun --bind-to-core -x LD_LIBRARY_PATH <appname> --config-file <appcfg.cfg>
 
-mkdir -p /scratch/<login>/slurm
-cp -r /scratch/job.$SLURM_JOB_ID /scratch/<login>/slurm
+mkdir -p /data/<login>/slurm
+cp -r /scratch/job.$SLURM_JOB_ID /data/<login>/slurm
 ```
 
 See [sbatch](https://computing.llnl.gov/linux/slurm/sbatch.html) for additional commands.
