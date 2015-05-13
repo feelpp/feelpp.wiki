@@ -35,6 +35,8 @@ This can be done for example in the config file of your shell (e.g. `~/.bashrc` 
 
 Here is a sample code that you can put in your `.bashrc` or `.zshrc` to get the module command and all the available modules on atlas:
 ```
+export HOSTNAME=`hostname`
+
 if [[ $HOSTNAME =~ "irma-atlas*" ]]; then
     # source module configuration
     FILE_TO_SOURCE=/etc/profile.d/modules.sh
