@@ -20,11 +20,10 @@ Compute nodes (x4):
 
 Everything is interconnected with both 10Gb Ethernet cards and 40Gb Infiniband cards.
 The workload manager is [slurm](https://computing.llnl.gov/linux/slurm/).
-Environment variables are handled manually for now (i.e. no `module` command for now).
 
 ### Modules
 
-The `module` command is installed on the cluster. It allows you to use specific versions of libraries, that are not present in the packaging system.
+The `module` command is installed on the cluster. It allows you to use specific versions of libraries, that are not present in the packaging system. This is done by modifying your environment variables, like `LD_LIBRARY_PATH` or `PATH`.
 
 The directory for custom installation is `/data/software`.
 
