@@ -22,6 +22,36 @@ Everything is interconnected with both 10Gb Ethernet cards and 40Gb Infiniband c
 The workload manager is [slurm](https://computing.llnl.gov/linux/slurm/).
 Environment variables are handled manually for now (i.e. no `module` command for now).
 
+### Modules
+
+The `module` command is installed on the cluster. It allows you to use specific versions of libraries, that are not present in the packaging system.
+
+The directory for custom installation is `/data/software`.
+
+To be able to use module, you first have to source the base config file:
+```
+source /etc/profile.d/modules.sh
+```
+This can be done for example in the config file of your shell (e.g. `~/.bashrc` for bash or `~/.zshrc`for zsh).
+
+You can then: 
+* List the available modules with:
+```
+module avail
+```
+* List the currently load modules with:
+```
+module list
+```
+* Load a new module:
+```
+module load <modulename>
+```
+* Unload a module:
+```
+module unload <modulename>
+```
+
 ### Switching network configuration
 
 By default, openmpi will use the best network available, i.e. Infiniband on the cluster (see [OpenMPI tcp](http://icl.cs.utk.edu/open-mpi/faq/?category=tcp#tcp-auto-disable))
