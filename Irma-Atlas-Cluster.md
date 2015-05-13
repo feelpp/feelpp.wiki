@@ -47,12 +47,14 @@ if [[ $HOSTNAME =~ "irma-atlas*" ]]; then
     fi
 
     # source atlas configuration for modules
-    FILE_TO_SOURCE=/data/software/config/etc/feelpprc.sh
+    cd /data/software/config/etc
+    FILE_TO_SOURCE=feelpprc.sh
     if [[ -f "${FILE_TO_SOURCE}" ]]; then
         source ${FILE_TO_SOURCE}
     else
         echo "File to source (${FILE_TO_SOURCE}) does not exist"
     fi
+    cd -
 fi
 ```
 
