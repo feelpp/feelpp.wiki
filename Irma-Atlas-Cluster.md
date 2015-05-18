@@ -100,7 +100,7 @@ Here is a basic slurm script to get you started:
 
 # Lines with SBATCH starting with ## are comments and starting with # are actual commands for sbatch
 
-#SBATCH -p debug
+#SBATCH -p public
 # number of cores
 #SBATCH -n 96
 # min-max number of nodes
