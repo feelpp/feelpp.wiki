@@ -76,6 +76,13 @@ module load <modulename>
 module unload <modulename>
 ```
 
+When using module, there are two kinds of modules available:
+* Single modules: Modules that load environment for a specific library
+* Profile modules: Meta-modules that load other modules
+
+When using the modules, you really need to pay attention to the modules you load, specifically due to the dependencies that exist between modules (e.g. petsc is compiled for a specific version of OpenMPI, thus will not work with other MPI versions). For this reason, we will only provide support for Profile modules.
+In case you encounter problems, please ask the persons in charge, indicated when you log on atlas.
+
 ### Switching network configuration
 
 By default, openmpi will use the best network available, i.e. Infiniband on the cluster (see [OpenMPI tcp](http://icl.cs.utk.edu/open-mpi/faq/?category=tcp#tcp-auto-disable))
