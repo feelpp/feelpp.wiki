@@ -130,6 +130,19 @@ Here is a basic slurm script to get you started:
 # export the FEELPP_SCRATCHDIR variable to an NFS mounted directory
 export FEELPP_SCRATCHDIR=/scratch/job.$SLURM_JOB_ID
 
+# OPTIONAL: In case you want to use modules.
+# You first have to activate the module command
+source /etc/profile.d/modules.sh
+
+# Source the configuration for Feel++ or your custom configuration
+cd /data/software/config/etc
+source feelpprc.sh
+cd -
+
+# Load modules here
+# This is an example of module to load
+module load gcc490.profile
+
 # Finally launch the job
 # mpirun of openmpi is natively interfaced with Slurm
 # No need to precise the number of processors to use
