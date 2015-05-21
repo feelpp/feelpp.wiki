@@ -34,29 +34,33 @@ source /etc/profile.d/modules.sh
 This can be done for example in the config file of your shell (e.g. `~/.bashrc` for bash or `~/.zshrc`for zsh).
 
 Here is a sample code that you can put in your `.bashrc` or `.zshrc` to get the module command and all the available modules on atlas:
-```
+
+<!--
 export HOSTNAME=`hostname`
-
 if [[ $HOSTNAME =~ "irma-atlas*" ]]; then
-    # source module configuration
-    FILE_TO_SOURCE=/etc/profile.d/modules.sh
-    if [[ -f "${FILE_TO_SOURCE}" ]]; then
-        source ${FILE_TO_SOURCE}
-    else
-        echo "File to source (${FILE_TO_SOURCE}) does not exist"
-    fi
-
-    # source atlas configuration for modules
-    cd /data/software/config/etc
-    FILE_TO_SOURCE=feelpprc.sh
-    if [[ -f "${FILE_TO_SOURCE}" ]]; then
-        source ${FILE_TO_SOURCE}
-    else
-        echo "File to source (${FILE_TO_SOURCE}) does not exist"
-    fi
-    cd -
-fi
+-->
 ```
+# source module configuration
+FILE_TO_SOURCE=/etc/profile.d/modules.sh
+if [[ -f "${FILE_TO_SOURCE}" ]]; then
+    source ${FILE_TO_SOURCE}
+else
+    echo "File to source (${FILE_TO_SOURCE}) does not exist"
+fi
+
+# source atlas configuration for modules
+cd /data/software/config/etc
+FILE_TO_SOURCE=feelpprc.sh
+if [[ -f "${FILE_TO_SOURCE}" ]]; then
+    source ${FILE_TO_SOURCE}
+else
+    echo "File to source (${FILE_TO_SOURCE}) does not exist"
+fi
+cd -
+```
+<!--
+fi
+-->
 
 You can then: 
 * List the available modules with:
