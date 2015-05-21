@@ -128,7 +128,7 @@ Here is a basic slurm script to get you started:
 
 # If you want to have access to Feel++ logs
 # export the FEELPP_SCRATCHDIR variable to an NFS mounted directory
-export FEELPP_SCRATCHDIR=/data/<login>/scratch
+export FEELPP_SCRATCHDIR=/scratch/job.$SLURM_JOB_ID
 
 # Finally launch the job
 # mpirun of openmpi is natively interfaced with Slurm
