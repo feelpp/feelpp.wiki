@@ -49,7 +49,7 @@ else
 fi
 
 # source atlas configuration for modules
-PATH=`pwd`
+PREVPATH=`pwd`
 cd /data/software/config/etc
 FILE_TO_SOURCE=feelpprc.sh
 if [[ -f "${FILE_TO_SOURCE}" ]]; then
@@ -57,7 +57,7 @@ if [[ -f "${FILE_TO_SOURCE}" ]]; then
 else
     echo "File to source (${FILE_TO_SOURCE}) does not exist"
 fi
-cd ${PATH}
+cd ${PREVPATH}
 ```
 <!--
 fi
@@ -141,10 +141,10 @@ export FEELPP_SCRATCHDIR=/scratch/job.$SLURM_JOB_ID
 source /etc/profile.d/modules.sh
 
 # Source the configuration for Feel++ or your custom configuration
-PATH=`pwd`
+PREVPATH=`pwd`
 cd /data/software/config/etc
 source feelpprc.sh
-cd ${PATH}
+cd ${PREVPATH}
 
 # Load modules here
 # This is an example of module to load
