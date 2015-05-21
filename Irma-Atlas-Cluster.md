@@ -130,7 +130,8 @@ Here is a basic slurm script to get you started:
 # export the FEELPP_SCRATCHDIR variable to an NFS mounted directory
 export FEELPP_SCRATCHDIR=/scratch/job.$SLURM_JOB_ID
 
-# OPTIONAL: In case you want to use modules.
+#################### OPTIONAL: 
+# In case you want to use modules.
 # You first have to activate the module command
 source /etc/profile.d/modules.sh
 
@@ -142,6 +143,7 @@ cd -
 # Load modules here
 # This is an example of module to load
 module load gcc490.profile
+#################### OPTIONAL:
 
 # Finally launch the job
 # mpirun of openmpi is natively interfaced with Slurm
