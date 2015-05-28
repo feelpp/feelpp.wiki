@@ -7,14 +7,15 @@ The licence server is automatically launched on irma-atlas (The licence is bound
 
 You can check the server occupancy on the [following web page](http://irma-atlas:4241/status.html)
 
-The application executables are all located in `/opt/allinea/tools/bin`, and some examples and documentation are respectively located in: `/opt/allinea/tools/examples` and `/opt/allinea/tools/doc`.
+The application executables are all located in `/opt/allinea/forge/bin`, and some examples and documentation are respectively located in: `/opt/allinea/forge/examples` and `/opt/allinea/forge/doc`.
 
 ## Remote connection
 If you want to use DDT or MAP remotely, you first have to install the [remote client application](http://www.allinea.com/products/downloads) on your local computer (links are located at the bottom of the page). If the application you want to debug/profile is located in the main system (i.e. not chroots), no additional setup is required.
 When you configure the "Remote Installation Directory" you have to put
 ```
-/opt/allinea/tools
+/opt/allinea/forge
 ```
+<!-- Previous debian installation info
 If your application is located in a chroot, you have to modify the way the ***local client*** will connect to irma-atlas, so that your application is launched in the correct chroot environment. 
 To do so, you have to create/modify ***on the client side*** a file named `~/.allinea/remote-exec` and use the following template file:
 ```
@@ -25,7 +26,7 @@ ssh $HOSTNAME schroot -c <chroot> -- $*
 ```
 Where `<chroot>` is the chroot environment in which you want to execute the application.   
 You then have to make the script executable (`chmod u+x ~/.allinea/remote-exec`) for the local client to recognize it.
-
+-->
 ***
 
 **Please be patient**: It might take some time to launch the application. You can avoid having a timeout message being displayed by using the environment variables DDT_NO_TIMEOUT/MAP_NO_TIMEOUT.
@@ -62,6 +63,23 @@ Applications: `/opt/allinea/tools/bin`
 
 ## ADMIN ONLY - Installation of Allinea Forge 5.0
 
+* Download the latest version of the packages from the website:
+  * The licence server package and the Forge package from [Allinea Downloads](http://www.allinea.com/products/downloads/download-allinea-ddt-and-allinea-map)
+  * The performance reports package from [Allinea PR Downloads](http://www.allinea.com/products/performance-reports/download)
+
+* Decompress and install the 3 packages as root with the `textinstall` script. The applications will be installed in /opt/allinea.
+
+* Copy the Licence.XYZW file into /opt/allinea/licenceserver/licences
+* Copy the Licence file into /opt/allinea/forge/licences
+* Copy the PR Licence into /opt/allinea/reports/licences
+
+* Install the licence service into the system: (see [Allinea support documentation](http://www.allinea.com/user-guide/licence-server/UsingTheLicenceServer.html))
+  * `sudo ln -s /opt/allinea/licenceserver/bin/allinea_licensing_init /etc/init.d`
+  * `update-rc.d allinea_licensing_init defaults`
+  * `sudo service allinea_licensing_init start`
+
+<!-- Previous debian installation info
+
 Allinea Forge 5.0 works the following way:
 - The license server is installed and launched in the base stable debian release;
 - DDT/MAP tools are installed in the unstable chroot and the remote client directly connects to it.
@@ -84,3 +102,4 @@ The page suggest to use the Ubuntu package for Debian distribution. On Debian Wh
 ```
 
 Instead of the Debian package, use the redhat package, as it is built with an older version of glibc.
+-->
