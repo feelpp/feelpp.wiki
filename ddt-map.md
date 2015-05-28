@@ -37,6 +37,26 @@ To set such a variable:
  
 ***
 
+**A note on modules**:
+If you want to debug/profile an application built with libraries loaded with the `module` command, the same modules must be loaded when ddt or map will connect to the remote machine. Otherwise your application will try to use system libraries that might not be compatible with the modules you used.
+To load thoses modules, you have to create a file named `remote-init` file, that will initialize the environment, and put it in the `~/.allinea` directory. This file has to be created on the server to which you will connect and that has `module` installed.
+    
+For example, if you want to load the gcc490.profile module, you would put the following commands in `~/.allinea/remote-init` on the remote server:
+```
+#!/bin/bash
+
+# source module configuration
+. /etc/profile.d/modules.sh
+
+# source atlas configuration for modules
+PREVPATH=`pwd`
+cd /data/software/config/etc
+. ./feelpprc.sh
+cd ${PREVPATH}
+
+module load gcc490.profile
+```
+
 ## Note: Update from version 4.x to version 5.x
 
 Allinea tools has been renamed Allinea forge, thus there are some changes.
