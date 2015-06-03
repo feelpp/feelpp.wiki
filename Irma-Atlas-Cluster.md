@@ -162,3 +162,24 @@ cp -r /scratch/job.$SLURM_JOB_ID /data/<login>/slurm
 ```
 
 See [sbatch](https://computing.llnl.gov/linux/slurm/sbatch.html) for additional commands.
+
+## Troobleshooting
+
+### CMake
+
+* You end up with errors similar to this one at the end of the cmake step:
+```
+CMake Warning at feel/CMakeLists.txt:59 (add_library):
+  Cannot generate a safe runtime search path for target feelpp because files
+  in some directories may conflict with libraries in implicit directories:
+
+    runtime library [libmpi_cxx.so.1] in /usr/lib may be hidden by files in:
+      /data/software/install/openmpi-1.8.5/gcc-4.9.0/lib
+    runtime library [libmpi.so.1] in /usr/lib may be hidden by files in:
+      /data/software/install/openmpi-1.8.5/gcc-4.9.0/lib
+
+  Some of these libraries may not be found correctly.
+```
+
+This error is very likely to be linked to loaded modules built with different version of libraries, e.g. one module has been built with version 1.8.5 of OpenMPI and an other one built with version 1.6.4 of OpenMPI, thus CMake is having trouble finding the correct library to use.
+To solve this issue, refer to this section to an administrator and ask him to update the modules. 
