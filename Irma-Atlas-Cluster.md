@@ -182,4 +182,5 @@ CMake Warning at feel/CMakeLists.txt:59 (add_library):
 ```
 
 This error is very likely to be linked to loaded modules built with different version of libraries, e.g. one module has been built with version 1.8.5 of OpenMPI and an other one built with version 1.6.4 of OpenMPI, thus CMake is having trouble finding the correct library to use.
-To solve this issue, refer to this section to an administrator and ask him to update the modules. 
+To solve this issue and IF you used a profile for loading modules, refer to this section to an administrator and ask him to update the modules. 
+If you didn't use a profile for modules, then you probably have a conflict between modules.
