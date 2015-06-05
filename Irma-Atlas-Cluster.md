@@ -103,7 +103,9 @@ mpirun -mca btl tcp,self -np X ...
 
 By default and for each slurm job, a directory named `job.<job_id>` will be created on the `/scratch` directory of each node. You can use it to store additional data. For now, this directory is not deleted at the end of the job, but you need to plan a copy of those data in the /data directory.
 
-### Basic slurm script
+### Basic slurm script with an MPI application
+
+First, read the slurm quickstart: [(external link)](https://computing.llnl.gov/linux/slurm/quickstart.html)
 
 Here is a basic slurm script to get you started:
 
@@ -162,6 +164,11 @@ cp -r /scratch/job.$SLURM_JOB_ID /data/<login>/slurm
 ```
 
 See [sbatch](https://computing.llnl.gov/linux/slurm/sbatch.html) for additional commands.
+
+### Other use-cases for slurm:
+
+ * Slurm with R:
+   * Samples from the University of Michigan: [(external link)](http://sph.umich.edu/biostat/computing/cluster/slurm.html)
 
 ## Troobleshooting
 
