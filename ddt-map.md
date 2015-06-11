@@ -98,6 +98,16 @@ Applications: `/opt/allinea/tools/bin`
   * `update-rc.d allinea_licensing_init defaults`
   * `sudo service allinea_licensing_init start`
 
+* If you are on an Ubuntu system and you are debugging in-place, you might encounter a problem where you cannot attach to the process to be debugged.
+```
+G.3.1 The system does not allow attaching to processes (Ubuntu)   
+The Ubuntu ptrace scope control feature does not allow a process to attach to other processes it did not launch directly (see http://wiki.ubuntu.com/Security/Features#ptrace for details).   
+To disable this feature until the next reboot run the following command:   
+echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope   
+To disable it permanently add this line to /etc/sysctl.conf:   
+kernel.yama.ptrace_scope = 0   
+(this will take effect after the next reboot)
+```
 <!-- Previous debian installation info
 
 Allinea Forge 5.0 works the following way:
