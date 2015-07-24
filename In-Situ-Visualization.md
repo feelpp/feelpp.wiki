@@ -19,7 +19,7 @@ First, you need to prepare the execution in ParaView:
 Then you can launch the simulation by adding the following options:
 * `--exporter.format vtk`: Enable VTK exporter (required);
 * `--exporter.vtk.insitu.enable 1`: Enable In Situ Visualization;
-* `--exporter.vtk.insitu.pyscript insitu.py`: Specify the python script that will be used to describe the ParaView pipeline. 
+* `--exporter.vtk.insitu.pyscript insitu.py`: (Optional) Specify the python script that will be used to describe the ParaView pipeline, if you want to use a pyhton script. Otherwise, a default C++ pipeline will be used. 
   
 The link with ParaView will be automatically established.   
     
@@ -92,10 +92,10 @@ Finally, launch the simulation using the following arguments:
 ```
 --exporter.format vtk
 --exporter.vtk.insitu.enable 1
---exporter.vtk.insitu.pyscript <path_to_feelpp_source>/tools/scripts/ParaView/insitu.base.py
 --exporter.vtk.insitu.hostname hpc-login-nodeside
 ```
 
+<!--
 ### New procedure (without firewall) ParaView running on your local computer and simulation running on a distant computer:
 
 The process is similar to the previous item and uses `pvserver` to serve data on the remote host. This `pvserver` will be automatically launched by ParaView.
@@ -117,3 +117,4 @@ First, launch and prepare ParaView on your local computer:
 
 #### Step 2
 Launch the simulation using the parameters explained in the previous item.
+-->
