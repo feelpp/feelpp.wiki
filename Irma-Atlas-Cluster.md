@@ -21,6 +21,13 @@ Compute nodes (x4):
 Everything is interconnected with both 10Gb Ethernet cards and 40Gb Infiniband cards.
 The workload manager is [slurm](https://computing.llnl.gov/linux/slurm/).
 
+### Storage
+
+On the frontal node irma-atlas, you have access to several storage: 
+* Your home directory: /home/<username>. This directory is meant only to store important files and have to be kept to a minimal size.
+* The /data/<username> directory. If this directory does not exist, you must create one, so you don't mix your files with other users. This partition has a size of 50 TB, so you can store big data, like simulation results, compilation-related files and libraries ...
+* The /ssd/<username> directory. If this directory does not exist, you must create one, so you don't mix your files with other users. This partition has a size of 2 TB and is put on SSDs for increased access speed. You can use it to store medium-sized data.
+
 ### Modules
 
 The `module` command is installed on the cluster. It allows you to use specific versions of libraries, that are not present in the packaging system. This is done by modifying your environment variables, like `LD_LIBRARY_PATH` or `PATH`.
