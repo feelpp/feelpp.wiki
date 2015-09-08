@@ -29,4 +29,5 @@ module load boost/1.55_gnu
 module load petsc/3.5.2
 module load gmsh/2.8.5
 module load vtk/6.1.0
+module load hdf5/1.8.9_parallel
 ```
