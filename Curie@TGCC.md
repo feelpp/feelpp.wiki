@@ -62,3 +62,11 @@ Then you just have to type:
 make -j 16
 ```
 If the node has 16 cores. 
+To get the number of physical cores, use `hwloc-ls`:
+```
+hwloc-ls | grep Core | wc -l
+```
+You can also get the number of logical cores (hyperthreading) with:
+```
+hwloc-ls | grep PU | wc -l
+```
