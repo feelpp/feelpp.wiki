@@ -70,3 +70,4 @@ You can also get the number of logical cores (hyperthreading) with:
 ```
 hwloc-ls | grep PU | wc -l
 ```
+Regarding to the number of cores you should use, prefer the first solution with physical cores.
