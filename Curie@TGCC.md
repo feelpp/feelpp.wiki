@@ -2,6 +2,23 @@
 
 Use the bare method described in the [PRACE supercomputer tutorial](https://github.com/feelpp/feelpp/wiki/Git)
 
+## Info, Queues and Quotas
+
+You can access curie documentation with:
+```
+curie.info
+```
+
+To know which queues are available on curie, you can use the following command:
+```
+ccc_mqinfo
+```
+
+If you want to get information about your current usage of disk space on curie, you can use the following command:
+```
+ccc_quota
+```
+
 ## Base modules for compiling Feel++
 
 On Curie, you can configure the modules to load when you login by editing the following file: `~/.module/default`. It contains the modules that will be loaded by default on login, and also avoid you to put `module load` commands in the rc file of your shell (which can cause strange behaviours when using scp notably).
@@ -31,3 +48,17 @@ module load gmsh/2.8.5
 module load vtk/6.1.0
 module load hdf5/1.8.9_parallel
 ```
+
+# Use a node for compilation
+
+If you want to build Feel++ on curie, it is advised to use a compute node for compilation.
+To do so, you can use the following command:
+```
+ccc_mprun -T 2000 -p standard -x -s
+```
+This will request a node exclusively (`-x`) in the standard partition (`-p standard`) in an interactive way (`-s`) and for 2000 secondes (`-T 2000`).
+Then you just have to type:
+```
+make -j 16
+```
+If the node has 16 cores. 
