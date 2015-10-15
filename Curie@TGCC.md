@@ -23,7 +23,8 @@ ccc_quota
 
 On Curie, you can configure the modules to load when you login by editing the following file: `~/.module/default`. It contains the modules that will be loaded by default on login, and also avoid you to put `module load` commands in the rc file of your shell (which can cause strange behaviours when using scp notably).
 
-The basic configuration of the `~/.module/default` file is (as of 22/07/14):   
+
+The basic configuration of the `~/.module/default` file is (as of 15/10/15):   
 ```
 module use /opt/Modules/default/modulefiles/applications
 module use /opt/Modules/default/modulefiles/environment
@@ -39,14 +40,30 @@ module load bullxmpi
 ```   
 You will need to add the following modules to compile Feel++:
 ```
-module load automake/1.14
-module load autoconf/2.69
-module load cmake/2.8.9
+module load gnu/4.9.1
+module load python/2.7.3
+module load cmake/3.2.2
+module load ann/1.1.2
+module load glpk/4.47
 module load boost/1.55_gnu
-module load petsc/3.5.2
 module load gmsh/2.8.5
 module load vtk/6.1.0
 module load hdf5/1.8.9_parallel
+module load cln/1.3.2
+```
+# Run cmake for build feel++
+```
+export FEELPP_EXTRA_COMPILER_BIN_DIR=/ccc/work/cont003/gen7335/chabanv/packages/clang/llvm-3.7.0.build/bin/
+export FEELPP_EXTRA_PACKAGES_DIR=/ccc/work/cont003/gen7335/chabanv/packages-install
+export CLN_DIR=$CLN_ROOT
+export MUMPS_DIR=/usr/local/petsc-3.5.2/
+export PETSC_DIR=$FEELPP_EXTRA_PACKAGES_DIR/petsc-3.6.2/
+export SLEPC_DIR=$FEELPP_EXTRA_PACKAGES_DIR/slepc-3.6.1/ 
+cmake \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_C_COMPILER=$FEELPP_EXTRA_COMPILER_BIN_DIR/clang \
+    -DCMAKE_CXX_COMPILER=$FEELPP_EXTRA_COMPILER_BIN_DIR/clang++ \
+    <path_of_feelpp_src>
 ```
 
 # Use a node for compilation
