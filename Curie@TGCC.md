@@ -52,19 +52,24 @@ module load hdf5/1.8.9_parallel
 module load cln/1.3.2
 ```
 # Run cmake for build feel++
+
+## You have an access to ```/ccc/work/cont003/gen7335/chabanv/```
 ```
-export FEELPP_EXTRA_COMPILER_BIN_DIR=/ccc/work/cont003/gen7335/chabanv/packages/clang/llvm-3.7.0.build/bin/
 export FEELPP_EXTRA_PACKAGES_DIR=/ccc/work/cont003/gen7335/chabanv/packages-install
 export CLN_DIR=$CLN_ROOT
 export MUMPS_DIR=/usr/local/petsc-3.5.2/
 export PETSC_DIR=$FEELPP_EXTRA_PACKAGES_DIR/petsc-3.6.2/
 export SLEPC_DIR=$FEELPP_EXTRA_PACKAGES_DIR/slepc-3.6.1/ 
+export LLVM_DIR=$FEELPP_EXTRA_PACKAGES_DIR/llvm-3.7.0/
 cmake \
     -DCMAKE_BUILD_TYPE=Release \
-    -DCMAKE_C_COMPILER=$FEELPP_EXTRA_COMPILER_BIN_DIR/clang \
-    -DCMAKE_CXX_COMPILER=$FEELPP_EXTRA_COMPILER_BIN_DIR/clang++ \
+    -DCMAKE_C_COMPILER=$LLVM_DIR/bin/clang \
+    -DCMAKE_CXX_COMPILER=$LLVM_DIR/bin/clang++ \
     <path_of_feelpp_src>
 ```
+## You don't have an access
+It's necessary to rebuild yourself clang (based on libstdc++ of gcc-4.9), petsc and maybe slepc.
+The configuration used in previous part (with access) for compile clang-3.7, petsc-3.6.2, slepc-3.6.1 is given in ```feelpp/ports/curie/```.
 
 # Use a node for compilation
 
