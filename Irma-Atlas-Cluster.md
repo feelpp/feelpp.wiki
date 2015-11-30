@@ -18,6 +18,8 @@ Compute nodes (x4):
 * NFS mount to access frontal node data: /ssd and /data
 * NFS mount to access laboratory data, (such as /home)
 
+Since the 25th of novembre 2015, one of the node has been equipped with 2 NVIDIA K80 GPGPU cards.
+
 Everything is interconnected with both 10Gb Ethernet cards and 40Gb Infiniband cards.
 The workload manager is [slurm](https://computing.llnl.gov/linux/slurm/).
 
@@ -109,6 +111,28 @@ mpirun -mca btl tcp,self -np X ...
 ### Slurm configuration
 
 By default and for each slurm job, a directory named `job.<job_id>` will be created on the `/scratch` directory of each node. You can use it to store additional data. For now, this directory is not deleted at the end of the job, but you need to plan a copy of those data in the /data directory.
+
+### Slurm partitions
+
+There are two partitions on which you can submit jobs on irma-atlas:
+* public: This partition allows to you access the 4 nodes. This is the default partition, that notably allows you to run MPI jobs ;
+* K80: This partition allows you to access the node on which the K80 GPGPU cards are installed.
+
+### Interactive access to the nodes
+
+You can access with ssh to the nodes, as long as you have a job running on that node.
+If you use `sbatch` and then ssh, you will be disconnected from the node when the job ends.
+If you want to keep accessing a node for a certain period of time, you can allocate a job and then connect to the node. To do so, you can use the `salloc` command, e.g:
+```
+# Here you allocate a job with the following constraints:
+# -t "02:00:00": the job will remain active for 2 hours
+# -p K80: it will be submitted to the K80 partition
+# -w irma-atlas4: the job will target the irma-atlas4 machine only
+# --exclusive: You will have exclusive access to the node 
+salloc -t "02:00:00" -p K80 -w irma-atlas4 --exclusive
+``` 
+
+*IMPORTANT NOTE*: Please be reasonable with your use of the `--exclusive` and `-t "XX:YY:ZZ"`, as it could prevent other users to access the node. You can cancel a job with `scancel`.
 
 ### Basic slurm script with an MPI application
 
