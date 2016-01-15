@@ -50,21 +50,27 @@ module load gmsh/2.8.5
 module load vtk/6.1.0
 module load hdf5/1.8.9_parallel
 module load cln/1.3.2
-module load petsc/3.6.1_gnu
-module load slepc/3.6.1_gnu
-module load llvm/3.7.0
 ```
 # Run cmake for build feel++
 
 ## Compiling with Curie modules
 
+Use those additional modules:
+```
+module load petsc/3.6.1_gnu
+module load slepc/3.6.1_gnu
+module load llvm/3.7.0
+```
+
 Use the following CMake command:
+```
 cmake <path_to_sources>
 -DCMAKE_CXX_COMPILER=`which clang++`
 -DCMAKE_C_COMPILER=`which clang`
 -DCMAKE_BUILD_TYPE=Release
 -DFEELPP_ENABLE_PARALUTION=OFF
 -DCMAKE_EXE_LINKER_FLAGS_RELEASE="-Wl,--no-as-needed,-lgomp"
+```
 
 ## Using custom build packages from Feel++ team
 
