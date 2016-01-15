@@ -69,7 +69,6 @@ cmake <path_to_sources>
 -DCMAKE_C_COMPILER=`which clang`
 -DCMAKE_BUILD_TYPE=Release
 -DFEELPP_ENABLE_PARALUTION=OFF
--DCMAKE_EXE_LINKER_FLAGS_RELEASE="-Wl,--no-as-needed,-lgomp"
 ```
 
 ## Using custom build packages from Feel++ team
