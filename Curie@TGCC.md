@@ -50,10 +50,25 @@ module load gmsh/2.8.5
 module load vtk/6.1.0
 module load hdf5/1.8.9_parallel
 module load cln/1.3.2
+module load petsc/3.6.1_gnu
+module load slepc/3.6.1_gnu
+module load llvm/3.7.0
 ```
 # Run cmake for build feel++
 
-## You have an access to ```/ccc/work/cont003/gen7335/chabanv/```
+## Compiling with Curie modules
+
+Use the following CMake command:
+cmake <path_to_sources>
+-DCMAKE_CXX_COMPILER=`which clang++`
+-DCMAKE_C_COMPILER=`which clang`
+-DCMAKE_BUILD_TYPE=Release
+-DFEELPP_ENABLE_PARALUTION=OFF
+-DCMAKE_EXE_LINKER_FLAGS_RELEASE="-Wl,--no-as-needed,-lgomp"
+
+## Using custom build packages from Feel++ team
+
+### You have an access to ```/ccc/work/cont003/gen7335/chabanv/```
 ```
 export FEELPP_EXTRA_PACKAGES_DIR=/ccc/work/cont003/gen7335/chabanv/packages-install
 export CLN_DIR=$CLN_ROOT
@@ -67,7 +82,7 @@ cmake \
     -DCMAKE_CXX_COMPILER=$LLVM_DIR/bin/clang++ \
     <path_of_feelpp_src>
 ```
-## You don't have an access
+### You don't have an access
 It's necessary to rebuild yourself clang (based on libstdc++ of gcc-4.9), petsc and maybe slepc.
 The configuration used in previous part (with access) for compile clang-3.7, petsc-3.6.2, slepc-3.6.1 is given in ```feelpp/ports/curie/```.
 
