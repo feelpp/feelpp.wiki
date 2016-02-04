@@ -148,6 +148,9 @@ Here is a basic slurm script to get you started:
 #SBATCH -p public
 # number of cores
 #SBATCH -n 96
+# Hyperthreading is enabled on irma-atlas, if you do not want to use it
+# You must specify the following option
+#SBATCH --ntasks-per-core 1
 # min-max number of nodes
 ##SBATCH -N 3-6
 # max time of exec (will be killed afterwards)
