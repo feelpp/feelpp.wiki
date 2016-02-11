@@ -1,12 +1,13 @@
 ## Feel++ on IRMA Atlas
 
+**OUTDATED**
+Please use [this](https://github.com/feelpp/feelpp/wiki/Irma-Atlas-Cluster) one.
+
 ### connect to Atlas
 
 ```
 ssh irma-atlas.u-strasbg.fr -l <your login>
-# once log in atlas
-# go to distribution unstable
-schroot -c unstable
+module load latest.feelpp.profile
 ```
 
 ### build tutorial
@@ -17,7 +18,7 @@ cd /ssd/<my login>/
 mkdir feelpp-tutorial
 cd feelpp-tutorial
 # build the tutorial
-cmake -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_BUILD_TYPE=Release /usr/share/doc/feel++-doc/examples/
+cmake -DCMAKE_CXX_COMPILER=/usr/bin/clang++-3.7 -DCMAKE_BUILD_TYPE=Release /usr/share/doc/feel++-doc/examples/
 make -j10
 ```
 
@@ -51,7 +52,7 @@ cmake .
 ```
 Note that `.` indicates that `CMakeLists.txt`  is in the current directory.
 
-The file loadmesh.cpp is a C++ file that will allow to load a mesh 
+The file `loadmesh.cpp` is a C++ file that will allow to load a mesh 
 ```
 #include <feel/feel.hpp>                                                                                                                                                          
                                                                                                                                                                                   
