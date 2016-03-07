@@ -16,6 +16,10 @@
 
  * [PETSc command line options](wiki/PETScCommandLineOptions)
 
+### Visualization
+
+* [Visualization with ParaView](https://github.com/feelpp/feelpp/wiki/Visualization-using-ParaView)
+
 ### GitHub issues
 
  * [How to submit issues in GitHub](https://github.com/blog/831-issues-2-0-the-next-generation)
