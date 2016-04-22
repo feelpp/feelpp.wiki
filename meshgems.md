@@ -1,6 +1,6 @@
 # Meshgems
 
-** The licence on irma-atlas is outdated**
+**The licence on irma-atlas is outdated**
 
 ## General description
 Meshgems is a collection of tools for mesh processing: optimizing, cleaning, tetrahedralizing, hexahedralizing and adapting 3D meshes. The licence provides one token of usage per tool, i.e. only one user can use one of the tools at a given time.
