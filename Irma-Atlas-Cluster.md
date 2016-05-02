@@ -217,36 +217,36 @@ Note: Be careful, you can't use nohup in your ssh session. Why ? When you exit y
 
 Screen is a windows manager that let you create virtual terminals in several process. (See the Manual for full details)
 
-    Run a program in the background:
-
+Run a program in the background:
+```
 screen     # open shell in a virtual window (BEFORE using chroot!)
 screen -d  # detach your virtual terminal
-
+```
 You can now exit from your ssh session.
 
-    To recover your virtual terminal, use
-
+To recover your virtual terminal, use
+```
 screen -r
-
-    To list all available windows, type
-
+```
+To list all available windows, type
+```
 screen -ls
-
+```
 There are many shortcuts you can use. Some of them are sumed up here:
-
-    <ctrl+a> <?> Displays commands infos
-    <ctrl+a> <:> Enter to the command prompt of screen
-    <ctrl+a> <"> Window list
-    <ctrl+a> <0> opens window 0
-    <ctrl+a> <c> Create a new window
-    <ctrl+a> <S> Split current region into two regions
-    <ctrl+a> <tab> Switch the input focus to the next region
-    <ctrl+a> <ctrl+a> Toggle between current and previous region
-    <ctrl+a> <Esc> Enter copy Mode
-    ctrl+a> <Q> Close all regions but the current one
-    <ctrl+a> <X> Close the current region
-    <ctrl+a> <d> Detach from the current screen session
-
+```
+<ctrl+a> <?> : Displays commands infos
+<ctrl+a> <:> : Enter to the command prompt of screen
+<ctrl+a> <"> : Window list
+<ctrl+a> <0> : opens window 0
+<ctrl+a> <c> : Create a new window
+<ctrl+a> <S> : Split current region into two regions
+<ctrl+a> <tab> : Switch the input focus to the next region
+<ctrl+a> <ctrl+a> : Toggle between current and previous region
+<ctrl+a> <Esc> : Enter copy Mode
+<ctrl+a> <Q> : Close all regions but the current one
+<ctrl+a> <X> : Close the current region
+<ctrl+a> <d> : Detach from the current screen session
+```
 If you want to make you screen more user-friendly, you can customize it so that the bottom status line displays all the terminals opened in screen and the currently opened one. There are some configuration examples in the following link: .screenrc examples
 
 See Manual for other features.
