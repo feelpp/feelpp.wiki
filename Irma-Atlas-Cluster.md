@@ -199,7 +199,7 @@ cp -r /scratch/job.$SLURM_JOB_ID /data/<login>/slurm
 
 See [sbatch](https://computing.llnl.gov/linux/slurm/sbatch.html) for additional commands.
 
-The you can launch the application with `sbatch <name_of_the_script>`.
+Then you can launch the application with `sbatch <name_of_the_script>`.
 
 ### Other use-cases for slurm:
 
