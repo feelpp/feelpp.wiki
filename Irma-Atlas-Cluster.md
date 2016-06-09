@@ -1,6 +1,8 @@
 ## Irma atlas cluster
 
-### Node configuration
+### What the cluster is 
+
+#### Node configuration
 
 The configuration has a frontal node, named irma-atlas, and 4 compute nodes.
 
@@ -23,14 +25,14 @@ Since the 25th of novembre 2015, one of the node has been equipped with 2 NVIDIA
 Everything is interconnected with both 10Gb Ethernet cards and 40Gb Infiniband cards.
 The workload manager is [slurm](https://computing.llnl.gov/linux/slurm/).
 
-### Storage
+#### Storage
 
 On the frontal node irma-atlas, you have access to several storage: 
 * Your home directory: /home/<username>. This directory is meant only to store important files and have to be kept to a minimal size.
 * The /data/<username> directory. If this directory does not exist, you must create one, so you don't mix your files with other users. This partition has a size of 50 TB, so you can store big data, like simulation results, compilation-related files and libraries ...
 * The /ssd/<username> directory. If this directory does not exist, you must create one, so you don't mix your files with other users. This partition has a size of 2 TB and is put on SSDs for increased access speed. You can use it to store medium-sized data.
 
-### Modules
+### Switching between configuration : Modules
 
 The `module` command is installed on the cluster. It allows you to use specific versions of libraries, that are not present in the packaging system. This is done by modifying your environment variables, like `LD_LIBRARY_PATH` or `PATH`.
 
@@ -97,9 +99,43 @@ When using module, there are two kinds of modules available:
 When using the modules, you really need to pay attention to the modules you load, specifically due to the dependencies that exist between modules (e.g. petsc is compiled for a specific version of OpenMPI, thus will not work with other MPI versions). For this reason, we will only provide support for Profile modules.
 In case you encounter problems, please ask the persons in charge, indicated when you log on atlas.
 
+### Feel++ as a library
+
+Feel++ is installed as a library available thanks to the module. It is recommended to take that solution if you do not need to modify the library.
+
+* After the module configuration in your shell config file, add:
+```sh
+module load latest.testing.profile
+module load science/feelpp/nightly
+export CC=/usr/bin/clang-3.7
+export CXX=/usr/bin/clang++-3.7
+```
+** The first line is to load the meta module that contains every Feel++ dependancies.
+** The second is to load the library
+** The two lasts are to use the same compiler as the one the library was installed with.
+
+* Your root `CMakeLists.txt` has to be - considering you are trying to compile `yourCode.cpp` :
+```sh
+cmake_minimum_required(VERSION 2.8)
+
+find_package(Feel++
+  PATHS $ENV{FEELPP_DIR}/share/feel/cmake/modules
+  /usr/share/feel/cmake/modules
+  /usr/local/share/feel/cmake/modules
+  /opt/share/feel/cmake/modules
+  )
+if(NOT FEELPP_FOUND)
+  message(FATAL_ERROR "Feel++ was not found on your system. Make sure to install it and specify the FEELPP_DIR to reference the installation directory.")
+endif()
+
+feelpp_add_application(youApplication SRCS yourCode.cpp)
+```
+
+* The last step is to run the `cmake /where/are/your/sources/files` and `make` commands in your build directory - typically `/ssd/YOUR_NAME/build`
+
 ### Switching network configuration
 
-By default, openmpi will use the best network available, i.e. Infiniband on the cluster (see [OpenMPI tcp](http://icl.cs.utk.edu/open-mpi/faq/?category=tcp#tcp-auto-disable))
+By default, OpenMPI will use the best network available, i.e. Infiniband on the cluster (see [OpenMPI tcp](http://icl.cs.utk.edu/open-mpi/faq/?category=tcp#tcp-auto-disable))
 
 However, if you want to use TCP, please refer to [tcp params](http://icl.cs.utk.edu/open-mpi/faq/?category=tcp#tcp-params).
 
@@ -110,7 +146,7 @@ mpirun -mca btl tcp,self -np X ...
 
 ### Slurm configuration
 
-By default and for each slurm job, a directory named `job.<job_id>` will be created on the `/scratch` directory of each node. You can use it to store additional data. For now, this directory is not deleted at the end of the job, but you need to plan a copy of those data in the /data directory.
+By default and for each Slurm job, a directory named `job.<job_id>` will be created on the `/scratch` directory of each node. You can use it to store additional data. For now, this directory is not deleted at the end of the job, but you need to plan a copy of those data in the /data directory.
 
 ### Slurm partitions
 
