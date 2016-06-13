@@ -110,9 +110,9 @@ module load science/feelpp/nightly
 export CC=/usr/bin/clang-3.7
 export CXX=/usr/bin/clang++-3.7
 ```
-** The first line is to load the meta module that contains every Feel++ dependancies.
-** The second is to load the library
-** The two lasts are to use the same compiler as the one the library was installed with.
+ * The first line is to load the meta module that contains every Feel++ dependancies.
+ * The second is to load the library
+ * The two lasts are to use the same compiler as the one the library was installed with.
 
 * Your root `CMakeLists.txt` has to be - considering you are trying to compile `yourCode.cpp` :
 ```sh
