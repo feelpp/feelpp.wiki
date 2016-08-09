@@ -20,6 +20,34 @@ if [ -d "$HOME/bin" ] ; then
 fi
 ```
 
+# Modules for Feel++
+
+Please add the following lines in your .bashrc to load the modules for Feel++:
+```
+cd /panfs/panasas/cnt0026/ism7755/SHARED/config/etc
+source feelpprc.sh
+cd -
+
+module purge
+module load /opt/modules/modulefiles/oscar-modules/1.0.3
+
+module load intel
+module load bullxmpi/1.2.8.4-mxm
+module load hdf5/1.8.14
+module load cmake/3.5.2
+module load hwloc/1.11.0
+module load python/2.7.8
+module load vtk/6.2.0
+
+module load libs/gmp/6.1.1
+module load libs/mpfr/3.1.4
+module load libs/mpc/1.0.3
+module load compilers/gcc/6.1.0
+module load compilers/clang/4.0.0-svn_gcc610
+
+module load libs/boost/1.61_gcc610_bullxmpi1284mxm
+```
+
 # Troubleshooting
 
 ## I cannot find my screen/tmux session when logging back to Occigen
