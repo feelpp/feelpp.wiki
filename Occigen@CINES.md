@@ -4,7 +4,7 @@ The official FAQ is available at the following [link](https://www.cines.fr/en/su
 
 # Bashrc profile
 
-If you are using a .bashrc file, it won't be read until you add thos line in a .profile file in your home directory:
+If you are using a .bashrc file, it won't be read until you add those line in a .profile file in your home directory:
 ```
 # if running bash
 if [ -n "$BASH_VERSION" ]; then
