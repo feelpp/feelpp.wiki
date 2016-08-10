@@ -33,7 +33,6 @@ module load /opt/modules/modulefiles/oscar-modules/1.0.3
 
 module load intel
 module load bullxmpi/1.2.8.4-mxm
-module load hdf5/1.8.14
 module load cmake/3.5.2
 module load hwloc/1.11.0
 module load python/2.7.8
@@ -44,8 +43,11 @@ module load libs/mpfr/3.1.4
 module load libs/mpc/1.0.3
 module load compilers/gcc/6.1.0
 module load compilers/clang/4.0.0-svn_gcc610
-
 module load libs/boost/1.61_gcc610_bullxmpi1284mxm
+module load libs/petsc/3.7.3_gcc610_bullxmpi1284mxm
+module load libs/slepc/3.7.2_gcc610_bullxmpi1284mxm
+module load libs/hdf5/1.8.17_gcc610_bullxmpi1284mxm
+module load science/gmsh/2.13.1_gcc610
 ```
 
 # Troubleshooting
