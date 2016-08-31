@@ -2,6 +2,13 @@
 
 The official FAQ is available at the following [link](https://www.cines.fr/en/supercomputing-2/faq-hpc/).
 
+# General information
+
+You can display the quota available to your home directory with the command:
+```
+cat ~/.home_quota
+```
+
 # Bashrc profile
 
 If you are using a .bashrc file, it won't be read until you add those line in a .profile file in your home directory:
