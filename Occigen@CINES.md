@@ -27,6 +27,27 @@ if [ -d "$HOME/bin" ] ; then
 fi
 ```
 
+# Software administration
+
+The custom installation are stored in the shared directory of the user aancel. The location is `/panfs/panasas/cnt0026/ism7755/SHARED`. The layout is the following:
+```
+# The standard feelpp/config method of handling modules
+config
+
+software
+# Directory here installation were performed
+-- install 
+# Directory where the source and build files are located
+-- src 
+```
+
+All the installation follow the following path layout:
+```
+<software>/<version>/dependency1/dependency2/.../dependencyn
+```
+
+In each software directory of the src directory, there is an installation script called `ìnstall.sh` that allows to reinstall the corresponding software. Note that you can't access external ressources on occigen (e.g. you cannot perform wget, curl ...)
+
 # Modules for Feel++
 
 Please add the following lines in your .bashrc to load the modules for Feel++:
