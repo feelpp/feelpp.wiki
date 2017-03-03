@@ -1,1 +1,1 @@
-## This page has been moved to [this new location](https://gitlab.math.unistra.fr/atlas/cluster-doc)
+## This page has been moved to [this new location](https://gitlab.math.unistra.fr/atlas/cluster-doc/wikis/home)
